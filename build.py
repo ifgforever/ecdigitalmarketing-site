@@ -5,7 +5,7 @@
 
 site/ is plain HTML and CSS, so hosting it needs nothing from this file. the stylesheet and scripts are
 edited by hand. Running this overwrites hand edits to the HTML pages in site/.
-Every fact here is from the public ecdigitalmarketing.us site. Do not add prices, clients, reviews or results
+Business details come from the public ecdigitalmarketing.us site. Do not add prices, clients, reviews or results
 that Elías has not given.
 """
 import base64
@@ -255,10 +255,6 @@ def service_reel():
 
 
 def home():
-    work = "".join(todo("<p><b>Client or project name</b></p><p>What you did for them, in one line. Add a link to the work, "
-                        "with the client’s OK.</p>") for _ in range(3))
-    about = todo("<p>Two or three sentences about you: who you are, how long you have done this and the kind of businesses "
-                 "you help. A photo of you goes here too.</p>")
     posts = "".join(post_card(p, "h3") for p in POSTS[:3])
     stops = [
         ("Get seen", "Show up where customers look: search, maps and social media.",
@@ -295,11 +291,15 @@ def home():
 {service_reel()}
 {audit_offer()}
 </div>
-<section class="band" id="about"><div class="wrap">
-<p class="eyebrow">About</p><h2>Who you’ll work with.</h2>
-<div class="grid">{about}</div>
-<h3 class="sub">Recent work</h3>
-<div class="grid g3">{work}</div>
+<section class="profile" id="about" aria-labelledby="profile-name"><div class="wrap">
+<div class="profile-heading">
+<p class="eyebrow on-dark">Behind EC Digital Marketing</p>
+<h2 id="profile-name">Meet <span class="hl">Elías J. Carrazco</span></h2>
+</div>
+<div class="portraits" role="img" aria-label="Three stylized portraits of Elías, working at sunset in Chicago, framed by stars and wearing his turquoise bow tie.">
+<span class="sunset"></span><span class="galaxy"></span><span class="tunnel-lights"></span>
+</div>
+<a class="textlink" href="/contact/">Talk to Elías {ARROW}</a>
 </div></section>
 <section class="band paper"><div class="wrap">
 <p class="eyebrow">Blog</p><h2>Quick wins for busy owners.</h2>
@@ -439,6 +439,8 @@ document.addEventListener("click",function(ev){var a=ev.target.closest("a");if(!
 show("/","");
 '''
 CSS = (SITE / "styles.css").read_text(encoding="utf-8")
+portraits = base64.b64encode((SITE / "elias.webp").read_bytes()).decode("ascii")
+CSS = CSS.replace('url("/elias.webp")', f'url("data:image/webp;base64,{portraits}")')
 JS = (SITE / "script.js").read_text(encoding="utf-8")
 FLIGHT = (SITE / "flight.js").read_text(encoding="utf-8")
 REEL = (SITE / "services.js").read_text(encoding="utf-8")

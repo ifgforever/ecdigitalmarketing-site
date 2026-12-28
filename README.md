@@ -9,7 +9,7 @@ HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
 
 - `site/` is the website: Home, Services, Blog, Contact, and a page for each of the six December 2026 posts, at
   the same addresses as today. It has one stylesheet (`styles.css`), `script.js`, the homepage scripts
-  (`flight.js`, `services.js` and `officer.js`), the character art (`flight-officer.webp`),
+  (`flight.js`, `services.js` and `officer.js`), the character art (`flight-officer.webp`), the portrait collage (`elias.webp`),
   `sitemap.xml` and `robots.txt`.
 - `docs/index.html` is a preview of the whole site in one file. It opens in a browser at
   https://ifgforever.github.io/ecdigitalmarketing-site/ and is marked as a preview, not the live site.
@@ -29,6 +29,9 @@ HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
   one choice, or pause the animation. The two links work with motion off and without JavaScript. Edit
   the offer copy in `audit_offer()` in `build.py`. The character's arm and head positions in `site/officer.js`
   use the 1250 × 625 artwork. The build embeds that WebP in the one-file preview.
+- At `/#about`, three AI-styled portraits based on Elías's Facebook photos introduce him after the audit.
+  The skyline, Earth and tunnel scenes are illustrative. The layout uses one WebP with three equal columns.
+  On small screens, the middle portrait sits above the other two. The preview embeds the same file.
 - Services is in the menu on every page.
 - The free audit is the main button on every page.
 - The eight services are grouped in four pairs and written in plain words.
@@ -38,13 +41,10 @@ HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
 
 ## What the owner needs to add
 
-Items 2 to 4 are marked in yellow on the pages.
-
 1. The logo file. The header shows the name in text until then (see the comment in the header of each page).
-2. A short paragraph about himself, and a photo.
-3. Two or three work examples, each with the client's OK.
-4. The text of the six blog posts, pasted from the current site.
-5. A yes or no on "Chicago small businesses" on the home page.
+2. Feedback on the portrait collage and the spelling of his name.
+3. The text of the six blog posts, pasted from the current site into the yellow placeholders.
+4. A yes or no on "Chicago small businesses" on the home page.
 
 ## Not included
 
