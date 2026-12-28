@@ -10,7 +10,8 @@ HTML and CSS, so it loads fast and needs no builder or plugins.
 - `site/` is the website: Home, Services, Blog, Contact, and a page for each of the six December 2026 posts, at
   the same addresses as today. It has one stylesheet (`styles.css`), one small script (`script.js`),
   `sitemap.xml` and `robots.txt`.
-- `preview.html` is the whole site in one file. Download it and open it in a browser to look around.
+- `docs/index.html` is a preview of the whole site in one file. It opens in a browser at
+  https://ifgforever.github.io/ecdigitalmarketing-site/ and is marked as a preview, not the live site.
 - `build.py` rewrites the pages in `site/` from one place. It is optional: the files in `site/` are complete.
 
 ## What is new

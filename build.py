@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the pages in site/ and the one-file preview.html from the content below.
+"""Writes the pages in site/ and the one-file preview (docs/index.html) from the content below.
 
     python3 -I build.py
 
@@ -343,7 +343,7 @@ urls = "".join(f"<url><loc>{DOMAIN}{path}</loc></url>\n" for path in PAGES)
                                   encoding="utf-8")
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
 
-# preview.html: every page in one file, for looking at the design without a web server.
+# The preview: every page in one file, for looking at the design without hosting the site.
 SECTIONS = "".join(f'<div data-page="{path}" hidden>{body}</div>\n' for path, (_, body) in PAGES.items())
 PREVIEW_JS = '''
 var pages={};document.querySelectorAll("[data-page]").forEach(function(p){pages[p.dataset.page]=p});
@@ -367,5 +367,9 @@ PREVIEW = "\n".join([
     '.pv{margin:0;padding:8px 12px;background:#7a4f00;color:#fff;text-align:center;font:600 .9rem system-ui,sans-serif}',
     '</style>', '</head>', '<body>', f'<p class="pv">Preview of the new {NAME} site. Not live.</p>',
     SECTIONS + '<script>', JS, PREVIEW_JS + '</script>', '</body>', '</html>', ''])
-(ROOT / "preview.html").write_text(PREVIEW, encoding="utf-8")
-print(f"{len(PAGES)} pages written to site/, plus sitemap.xml, robots.txt and preview.html")
+# GitHub Pages serves docs/ and nothing else, so the preview has a link that opens in a browser.
+DOCS = ROOT / "docs"
+DOCS.mkdir(exist_ok=True)
+(DOCS / "index.html").write_text(PREVIEW, encoding="utf-8")
+(DOCS / ".nojekyll").write_text("", encoding="utf-8")
+print(f"{len(PAGES)} pages written to site/, plus sitemap.xml, robots.txt and the preview in docs/index.html")
