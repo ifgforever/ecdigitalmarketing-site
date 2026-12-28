@@ -255,7 +255,6 @@ def service_reel():
 
 
 def home():
-    posts = "".join(post_card(p, "h3") for p in POSTS[:3])
     stops = [
         ("Get seen", "Show up where customers look: search, maps and social media.",
          '<path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.5"/>'),
@@ -301,11 +300,12 @@ def home():
 </div>
 <a class="textlink" href="/contact/">Talk to Elías {ARROW}</a>
 </div></section>
-<section class="band paper"><div class="wrap">
-<p class="eyebrow">Blog</p><h2>Quick wins for busy owners.</h2>
-<div class="grid g3">{posts}</div>
-<p class="more"><a class="textlink" href="/blog/">All posts {ARROW}</a></p>
-</div></section>'''
+<div class="vortex" id="vortex" hidden>
+<canvas aria-hidden="true"></canvas>
+<button type="button" hidden aria-label="Pause vortex">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+</button>
+</div>'''
 
 
 def services():
@@ -400,7 +400,7 @@ PAGES = {
     "/": page("/", f"{NAME} | Social Media, Websites and SEO for Small Businesses",
               "Social media, websites and search marketing for Chicago small businesses. Ask for a free audit of your "
               "social media, Google profile and website.",
-              home(), extra_head=f'\n<script defer src="/flight.js"></script>\n<script defer src="/services.js"></script>\n<script defer src="/officer.js"></script>\n<script type="application/ld+json">{LD}</script>'),
+              home(), extra_head=f'\n<script defer src="/flight.js"></script>\n<script defer src="/services.js"></script>\n<script defer src="/officer.js"></script>\n<script defer src="/vortex.js"></script>\n<script type="application/ld+json">{LD}</script>'),
     "/services/": page("/services/", f"Digital Marketing Services | {NAME}",
                        "Social media, content, SEO, websites, logos, business cards, custom apps and AI tools for small businesses.",
                        services(), "/services/"),
@@ -445,6 +445,7 @@ JS = (SITE / "script.js").read_text(encoding="utf-8")
 FLIGHT = (SITE / "flight.js").read_text(encoding="utf-8")
 REEL = (SITE / "services.js").read_text(encoding="utf-8")
 OFFICER = (SITE / "officer.js").read_text(encoding="utf-8")
+VORTEX = (SITE / "vortex.js").read_text(encoding="utf-8")
 PREVIEW = "\n".join([
     '<!doctype html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="robots" content="noindex">',
@@ -453,7 +454,7 @@ PREVIEW = "\n".join([
     '<style>', CSS,
     '.pv{margin:0;padding:5px 12px;background:#142743;color:#cfeaff;text-align:center;font:500 .8125rem system-ui,sans-serif}',
     '</style>', '</head>', '<body>', f'<p class="pv">Preview of the new {NAME} site. Not live.</p>',
-    SECTIONS + '<script>', JS, PREVIEW_JS, FLIGHT, REEL, OFFICER + '</script>', '</body>', '</html>', ''])
+    SECTIONS + '<script>', JS, PREVIEW_JS, FLIGHT, REEL, OFFICER, VORTEX + '</script>', '</body>', '</html>', ''])
 # GitHub Pages serves docs/ and nothing else, so the preview has a link that opens in a browser.
 DOCS = ROOT / "docs"
 DOCS.mkdir(exist_ok=True)

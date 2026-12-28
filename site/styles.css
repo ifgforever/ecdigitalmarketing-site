@@ -407,3 +407,13 @@ h3{font-size:1.15rem;line-height:1.3}
   .profile,.profile .hl,.profile .textlink,.profile .eyebrow{background:white;color:black}
   .portraits{display:none}
 }
+
+/* Fade the vortex into the portrait backdrop above and the footer below. */
+.vortex{position:relative;background:linear-gradient(#040c1d,#020614 50%,var(--ink))}
+.vortex canvas{display:block;width:100%;height:clamp(320px,43vw,660px);mask-image:linear-gradient(transparent,#000 17%,#000 83%,transparent)}
+.vortex button:not([hidden]){
+  position:absolute;right:max(20px,(100% - 1120px)/2);bottom:18px;display:grid;place-items:center;
+  color:#bfeaff;background:#061c3dc9;border:1px solid #67b8e9;border-radius:50%;width:44px;height:44px;cursor:pointer
+}
+.vortex button:hover,.vortex button:focus-visible{background:#15416c;color:white;outline-color:var(--sky)}
+@media print{.vortex{display:none}}
