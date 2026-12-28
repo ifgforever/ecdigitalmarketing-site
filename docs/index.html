@@ -259,6 +259,99 @@ h3{font-size:1.15rem;line-height:1.3}
   .trio p,.trio .num,.trio .num span,.hero .lede,.hero .call{color:#000}
   .trio li{background:white;box-shadow:none}
 }
+/* The service selector and audit share a single view from orbit. */
+.star-stage{position:relative;isolation:isolate;overflow:hidden;color:white;background:linear-gradient(#030b1b,#081936 78%,#0a2756)}
+.star-stage :focus-visible{outline-color:#99efff}
+.orbit{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.star-services{padding:clamp(44px,5vw,76px) 0 clamp(30px,4vw,56px)}
+.service-heading{display:flex;align-items:last baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.service-heading h2{font-size:clamp(1.8rem,3.1vw,2.7rem);letter-spacing:-.05em}
+.star-services .textlink{color:#95e7ff;text-decoration:none}
+.star-services .textlink:hover{text-decoration:underline;text-underline-offset:5px;color:white}
+.service-browser{margin-top:clamp(24px,3vw,48px)}
+.service-details{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.service-details h3{display:flex;align-items:center;gap:12px;font-size:1.2rem}
+.service-details h3 svg{color:var(--sky);flex:none}
+.service-details p{font-size:1.0625rem;line-height:1.5;color:#d1e4fc;margin:10px 0 4px;text-wrap:pretty}
+.star-stage .audit{position:relative;background:transparent;padding:0 0 clamp(128px,14vw,200px)}
+.star-stage .audit-in{position:relative;padding-top:clamp(38px,5vw,72px);border-top:1px solid #639ed65c;grid-template-columns:1.7fr 1fr}
+.star-stage .audit-in:before{content:"";position:absolute;top:-2px;left:0;width:70px;height:3px;background:#77daff;box-shadow:0 0 14px #24aaff}
+.star-stage .audit h2{letter-spacing:-.05em}
+.star-stage .audit h2 span{color:#77daff}
+.star-stage .audit .btn-ghost{background:#05132bc9;border:1px solid #7aa7cd}
+.star-stage .audit .btn-ghost:hover{border-color:white;background:#123761}
+.star-stage .btn-sky{position:relative;overflow:hidden;box-shadow:0 0 24px #128dff30}
+.star-stage .btn-sky.lit:after{content:"";position:absolute;inset:0;transform:translateX(-110%);pointer-events:none;background:linear-gradient(106deg,transparent 34%,#ffffff66 50%,transparent 65%);animation:scan-service 1.3s ease-out .25s both}
+@media screen{
+  .interactive .service-browser{display:grid;grid-template-columns:1.03fr 1fr;align-items:center;column-gap:clamp(32px,6vw,92px)}
+  .selector{display:grid;grid-template-columns:1fr 50px;column-gap:18px;align-items:center;min-width:0}
+  .selector[hidden]{display:none}
+  .reel{position:relative;height:402px;perspective:860px;touch-action:pan-x pinch-zoom;user-select:none;-webkit-user-select:none}
+  .reel button,.dial button{appearance:none;cursor:pointer;color:#c3ddf8;background:transparent;border:0;padding:0}
+  .reel button{
+    position:absolute;inset:50% 0 auto;width:100%;height:72px;padding:0 clamp(14px,1.9vw,28px);
+    display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);
+    font:600 clamp(1rem,1.42vw,1.22rem)/1.2 var(--sans);text-align:left;
+    border:1px solid #4575ae80;border-radius:5px;background:linear-gradient(100deg,#10284a,#071832eb);
+    box-shadow:inset 0 1px 0 #ffffff0c,0 5px 12px #01081370;
+    transform-origin:center;will-change:transform,opacity;overflow:hidden;
+  }
+  .reel button svg{flex:none;width:26px;height:26px;stroke-width:1.65;color:#84cfff}
+  .reel button:hover{border-color:#a5ebff;color:white}
+  .reel button[aria-pressed=true]{background:linear-gradient(105deg,#114773,#09244a 75%,#0e3356);border-color:#6be2ff;color:white;box-shadow:inset 0 0 20px #2cb8ff28,0 0 20px #168cff44}
+  .reel button[aria-pressed=true] svg{color:#9ffaff;filter:drop-shadow(0 0 7px #43ceffb0)}
+  .reel button[aria-pressed=true]:before{content:"";position:absolute;inset:14px auto 14px 0;width:4px;background:#afffff;box-shadow:0 0 14px #45ecff}
+  .reel button[aria-pressed=true]:after{content:"";position:absolute;inset:-10% 0;transform:translateX(-110%);background:linear-gradient(107deg,transparent 24%,#70dfff29 43%,#dcffff66 50%,#65d9ff24 53%,transparent 72%);pointer-events:none;animation:scan-service 1.15s ease-out .18s both}
+  @keyframes scan-service{to{transform:translateX(110%)}}
+  .dial{display:flex;align-items:center;flex-direction:column;gap:18px}
+  .dial button{width:46px;height:46px;border-radius:50%;border:1px solid #76b9eb82;background:#0b2340;display:grid;place-items:center}
+  .dial button:hover{background:#164a71;border-color:#87e7ff;color:white}
+  .dial span{display:grid;place-items:center;font:600 .94rem var(--mono);color:#8eeeff}
+  .dial span small{font-size:.875rem;display:block;width:100%;margin-top:5px;padding-top:5px;border-top:1px solid #6694ba;color:#b4c6dd}
+  #reel-hint{color:#b5cbe4;font-size:.9375rem;text-align:center;margin-top:6px}
+  .interactive .service-display{text-align:center;min-width:0;align-self:center}
+  .projection{display:block;margin:0 auto;width:min(100%,510px);height:auto}
+  .interactive .service-details{display:grid;grid-template-columns:1fr;gap:0}
+  .interactive article{grid-area:1/1;align-self:start;animation:service-in .38s ease-out both}
+  .interactive article[hidden]{display:block;visibility:hidden;pointer-events:none;animation:none}
+  @keyframes service-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+  .interactive h3{justify-content:center;margin-top:10px;font:700 clamp(1.45rem,2.25vw,2rem)/1.2 var(--mono);letter-spacing:-.045em}
+  .interactive h3 svg{display:none}
+  .interactive article p{max-width:39ch;text-wrap:balance;margin:10px auto 8px}
+  @media(max-width:900px){
+    .star-stage .audit-in{grid-template-columns:1fr}
+    .star-stage .audit .btn{flex:1}
+    .interactive .service-browser{column-gap:24px}
+    .selector{column-gap:10px}
+  }
+  @media(max-width:760px){
+    .service-heading h2{font-size:clamp(1.55rem,6.6vw,2rem)}
+    .service-heading .hl{display:block}
+    .service-heading{display:block}
+    .star-services .wrap{position:relative}
+    .service-heading .textlink{position:absolute;top:-13px;right:0;font-size:.9rem}
+    .interactive .service-browser{grid-template-columns:1fr;gap:12px;margin:18px auto 0;max-width:510px}
+    .selector{grid-template-columns:minmax(0,1fr) 44px}
+    .dial{gap:12px}
+    .dial button{width:44px;height:44px}
+    .reel{height:218px;overflow:hidden;mask-image:linear-gradient(transparent,black 14%,black 86%,transparent)}
+    .reel button{height:58px;font-size:clamp(.9rem,4vw,1.05rem);gap:10px;padding:0 12px}
+    .reel button svg{width:21px;height:21px}
+    .reel button:focus-visible{outline-offset:-4px}
+    #reel-hint{font-size:.875rem;margin-top:0}
+    .projection{width:min(90%,350px)}
+    .interactive h3{font-size:clamp(1.22rem,6vw,1.5rem)}
+    .interactive article p{font-size:1rem}
+    .star-stage .audit h2{font-size:clamp(1.38rem,5.7vw,1.7rem)}
+    .star-stage .audit p:not(.eyebrow){font-size:1rem}
+    .star-stage .audit{padding-bottom:118px}
+  }
+}
+@media print{
+  .star-stage,.star-stage .textlink,.star-stage p,.star-stage .hl{background:white;color:black}
+  .star-stage canvas,.selector{display:none}
+  .service-details [hidden]{display:block}
+}
 
 .pv{margin:0;padding:5px 12px;background:#142743;color:#cfeaff;text-align:center;font:500 .8125rem system-ui,sans-serif}
 </style>
@@ -298,17 +391,70 @@ h3{font-size:1.15rem;line-height:1.3}
 </div>
 <div class="actions"><a class="btn btn-sky" href="/contact/#audit">Get a free audit</a><a class="call" href="tel:+17737197423"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg> Call or text (773) 719-7423</a></div>
 </section>
-<section class="band paper" id="services"><div class="wrap">
-<p class="eyebrow">Services</p><h2>Digital marketing, made simple.</h2>
-<p class="intro">Pick one to start, or put them together as you grow.</p>
-<div class="grid g4"><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></span><h3><a href="/services/#social-media">Social media strategy</a></h3><p>Profiles, posts and ads on the platforms your customers use every day.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h3><a href="/services/#content">Content creation</a></h3><p>Photos, videos, blog posts and guides in your brand’s voice.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><h3><a href="/services/#seo">SEO</a></h3><p>Help people searching for what you sell find you first.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3><a href="/services/#websites">Website design</a></h3><p>Fast, mobile-friendly sites that turn visitors into customers.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></span><h3><a href="/services/#logos">Logo design</a></h3><p>One identity that looks right everywhere you show up.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8M14 10h4M14 14h4"/></svg></span><h3><a href="/services/#business-cards">Business cards</a></h3><p>Custom cards that match your brand.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h3><a href="/services/#apps">Custom apps</a></h3><p>Apps built around how your business runs.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><h3><a href="/services/#ai">AI for your business</a></h3><p>Chatbots and tools that take routine work off your plate.</p></article></div>
-<p class="more"><a class="textlink" href="/services/">See all services <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
-</div></section>
+<div class="star-stage">
+<canvas class="orbit" aria-hidden="true" hidden></canvas>
+<section id="services" class="band star-services" aria-labelledby="services-heading">
+<div class="wrap">
+<div class="service-heading">
+<div><p class="eyebrow on-dark">Services</p>
+<h2 id="services-heading">Digital marketing, <span class="hl">made simple.</span></h2></div>
+<a class="textlink" href="/services/">See all services <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+<div class="service-browser">
+<div class="selector" hidden>
+<div class="reel" role="group" aria-label="Choose a service" aria-describedby="reel-hint"></div>
+<div class="dial">
+<button type="button" aria-label="Previous service"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+<span aria-hidden="true"></span>
+<button type="button" aria-label="Next service"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+</div>
+<p id="reel-hint">Scroll or select a service</p>
+</div>
+<div class="service-display">
+<canvas class="projection" width="960" height="440" hidden aria-hidden="true"></canvas>
+<div class="service-details"><article data-icon="social" id="detail-social-media">
+<h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>Social media strategy</h3>
+<p>Profiles, posts and ads on the platforms your customers use every day.</p>
+<a class="textlink" href="/services/#social-media" aria-label="View service: Social media strategy">View service <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</article><article data-icon="content" id="detail-content">
+<h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Content creation</h3>
+<p>Photos, videos, blog posts and guides in your brand’s voice.</p>
+<a class="textlink" href="/services/#content" aria-label="View service: Content creation">View service <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</article><article data-icon="seo" id="detail-seo">
+<h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>SEO</h3>
+<p>Help people searching for what you sell find you first.</p>
+<a class="textlink" href="/services/#seo" aria-label="View service: SEO">View service <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</article><article data-icon="web" id="detail-websites">
+<h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Website design</h3>
+<p>Fast, mobile-friendly sites that turn visitors into customers.</p>
+<a class="textlink" href="/services/#websites" aria-label="View service: Website design">View service <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</article><article data-icon="logo" id="detail-logos">
+<h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>Logo design</h3>
+<p>One identity that looks right everywhere you show up.</p>
+<a class="textlink" href="/services/#logos" aria-label="View service: Logo design">View service <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</article><article data-icon="card" id="detail-business-cards">
+<h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8M14 10h4M14 14h4"/></svg>Business cards</h3>
+<p>Custom cards that match your brand.</p>
+<a class="textlink" href="/services/#business-cards" aria-label="View service: Business cards">View service <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</article><article data-icon="app" id="detail-apps">
+<h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Custom apps</h3>
+<p>Apps built around how your business runs.</p>
+<a class="textlink" href="/services/#apps" aria-label="View service: Custom apps">View service <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</article><article data-icon="ai" id="detail-ai">
+<h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>AI for your business</h3>
+<p>Chatbots and tools that take routine work off your plate.</p>
+<a class="textlink" href="/services/#ai" aria-label="View service: AI for your business">View service <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</article></div>
+</div>
+</div>
+</div>
+</section>
 <section class="audit"><div class="wrap audit-in">
 <div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
 <p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
 <div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
 </div></section>
+</div>
 <section class="band" id="about"><div class="wrap">
 <p class="eyebrow">About</p><h2>Who you’ll work with.</h2>
 <div class="grid"><div class="todo"><p class="todo-tag">For Elías to fill in</p><p>Two or three sentences about you: who you are, how long you have done this and the kind of businesses you help. A photo of you goes here too.</p></div></div>
@@ -1328,6 +1474,368 @@ show("/","");
   hero.classList.add('flying');
   resize();
   schedule();
+})();
+
+// The document keeps the service copy and URLs. Enhance that list in place.
+(() => {
+  'use strict';
+  const section = document.querySelector('.star-services');
+  if (!section) return;
+  const stage = section.closest('.star-stage');
+  const orbit = stage.querySelector('.orbit');
+  const projection = section.querySelector('.projection');
+  const articles = [...section.querySelectorAll('.service-details article')];
+  const selector = section.querySelector('.selector');
+  const reel = selector.querySelector('.reel');
+  const [prev, next] = selector.querySelectorAll('.dial button');
+  const count = selector.querySelector('.dial span');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 760px)');
+  const total = articles.length;
+  const {sin, cos, PI, abs, floor, min, max, round} = Math;
+  const tau = PI * 2;
+  if (!total || !window.ResizeObserver || !window.IntersectionObserver ||
+      !projection.getContext('2d') || !orbit.getContext('2d')) return;
+
+  function disc(ctx,x,y,r,color) {
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,tau);
+    ctx.fill();
+  }
+  function glow(ctx,x,y,w,h,color) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(w,h);
+    const g=ctx.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,color);
+    g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;
+    ctx.fillRect(-1,-1,2,2);
+    ctx.restore();
+  }
+  function ellipse(ctx,x,y,rx,ry,rotation,color,thickness=1) {
+    ctx.strokeStyle=color;
+    ctx.lineWidth=thickness;
+    ctx.beginPath();
+    ctx.ellipse(x,y,rx,ry,rotation,0,tau);
+    ctx.stroke();
+  }
+
+  // Stars at different depths and a curved, backlit horizon below the audit.
+  function drawOrbit(canvas,w,h) {
+    const p=canvas.getContext('2d');
+    let seed=138;
+    function rand() {
+      seed=(1664525*seed+1013904223)>>>0;
+      return seed/4294967296;
+    }
+    p.clearRect(0,0,w,h);
+    glow(p,w*.73,h*.36,w*.47,454,'#12459569');
+    glow(p,w*.15,h*.51,w*.4,550,'#1127686b');
+    for(let i=0;i<w*h/1240;i++) {
+      const x=rand()*w,y=rand()*h,r=.27+rand()**6*1.3;
+      p.globalAlpha=(.22+rand()*.6)*min(1,y/98);
+      if(r>1.3) glow(p,x,y,7,7,'#359aff');
+      disc(p,x,y,r,i%6?'#b9dcff':'#ffe2b1');
+      if(i%53===0) {
+        glow(p,x,y,8,.7,'#b6edff');
+        glow(p,x,y,.7,8,'#b6edff');
+      }
+    }
+    p.globalAlpha=1;
+    const rise=min(130,max(78,w*.092));
+    const edge=x=>h-rise+rise*1.03*(2*x/w-1)**2;
+    const sun=w*.61, horizon=edge(sun);
+    glow(p,sun,horizon,w*.64,rise*2.4,'#095ee2bc');
+    glow(p,sun,horizon,228,120,'#218bffda');
+    glow(p,sun,horizon,114,58,'#7df6ff');
+    for(const [line,color] of [[32,'#057aff19'],[16,'#118bff35'],[7,'#44baff75'],[3,'#80e7ff'],[1,'#f1ffff']]) {
+      p.beginPath();
+      for(let x=0;x<=w+4;x+=4) p.lineTo(x,edge(x));
+      p.lineWidth=line;
+      p.strokeStyle=color;
+      p.stroke();
+    }
+    for(let x=0;x<w;x++) {
+      const y=edge(x);
+      const g=p.createLinearGradient(0,y,0,y+rise);
+      g.addColorStop(0,'#80eaff');
+      g.addColorStop(.026,'#298cf4');
+      g.addColorStop(.16,'#0d418c');
+      g.addColorStop(.49,'#061938');
+      g.addColorStop(1,'#030a19');
+      p.fillStyle=g;
+      p.fillRect(x,y,1,rise+1);
+      for(let j=0;j<6;j++) {
+        const d=rand();
+        const land=sin(x*.064+d*15)+sin(x*.021-d*9)+.75*sin(x*.014+d*29);
+        if(land<.82) continue;
+        p.fillStyle=rand()>.9?'#ffca71aa':'#75aeff2a';
+        p.fillRect(x,y+d*rise,1+rand()*2,.45+rand()*.7);
+      }
+    }
+    p.globalCompositeOperation='lighter';
+    glow(p,sun,horizon,135,8,'#60bfff');
+    glow(p,sun,horizon,42,17,'#bcfaff');
+    glow(p,sun,horizon,w*.34,1.6,'#b9faff');
+    p.globalCompositeOperation='source-over';
+  }
+
+  // Project a latitude/longitude mesh and luminous satellites onto the console.
+  function hologram(canvas,phase,drawIcon) {
+    const p=canvas.getContext('2d');
+    p.save();
+    p.setTransform(canvas.width/480,0,0,canvas.height/220,0,0);
+    p.clearRect(0,0,480,220);
+    p.translate(240,94);
+    glow(p,0,5,210,124,'#0266f575');
+    glow(p,0,95,164,26,'#19baff63');
+    for(let j=0;j<5;j++) {
+      const r=[137,123,116,96,65][j];
+      p.setLineDash(j===1?[3,6]:j===3?[55,9]:[]);
+      p.lineDashOffset=phase*60;
+      ellipse(p,0,98,r,r*.146,0,['#279cff69','#5dfaff','#2eaaff80','#70e4ffcb','#3fbaff9e'][j],j===3?2:1);
+    }
+    p.setLineDash([]);
+    const beam=p.createLinearGradient(0,10,0,97);
+    beam.addColorStop(0,'#22dbff00');
+    beam.addColorStop(1,'#28eaff44');
+    p.fillStyle=beam;
+    p.beginPath();
+    p.moveTo(-108,10);p.lineTo(108,10);p.lineTo(26,98);p.lineTo(-26,98);p.fill();
+    glow(p,0,98,78,5,'#6ceaff');
+    glow(p,0,98,24,3,'white');
+    const size=75;
+    p.save();
+    p.rotate(-.24);
+    const sphere=p.createRadialGradient(-24,-33,4,0,0,size);
+    sphere.addColorStop(0,'#195394');
+    sphere.addColorStop(.6,'#082757');
+    sphere.addColorStop(.89,'#0a3c7b');
+    sphere.addColorStop(1,'#2bafffb8');
+    disc(p,0,0,size,sphere);
+    p.lineWidth=.8;
+    p.strokeStyle='#60eaff65';
+    function gridPoint(a,b) {
+      const x=cos(b)*sin(a), z=cos(b)*cos(a);
+      p.lineTo(x*size,(sin(b)*.966+z*.258)*size);
+    }
+    for(let j=0;j<24;j++) {
+      const a=j*tau/24+phase;
+      if(cos(a)<-.2) continue;
+      p.beginPath();
+      for(let k=0;k<=40;k++) gridPoint(a,PI*(k/40-.5));
+      p.stroke();
+    }
+    for(let j=-6;j<=6;j++) {
+      p.beginPath();
+      for(let k=0;k<=56;k++) gridPoint(PI*(k/56-.5),j*.228);
+      p.stroke();
+    }
+    p.restore();
+    ellipse(p,0,0,size,size,0,'#83f1ff',1.3);
+    ellipse(p,0,0,size+5,size+5,0,'#119cee80');
+    for(const sign of [-1,1]) {
+      p.save();
+      p.rotate(sign*.31);
+      ellipse(p,0,0,152,34,0,sign===1?'#5faeff6b':'#94eaffae');
+      const a=phase*sign+(sign===1?2.75:.04);
+      const x=152*cos(a),y=34*sin(a);
+      glow(p,x,y,19,19,sign===1?'#ff7e20':'#13dcff');
+      disc(p,x,y,4.2,sign===1?'#ffc778':'#94faff');
+      disc(p,x,y,2,'white');
+      p.restore();
+    }
+    for(let i=0;i<42;i++) {
+      const a=i*2.4, d=92+(i*13)%98;
+      const x=d*cos(a),y=d*sin(a)*.44;
+      disc(p,x,y,i%3===0?1.45:.8,i%7===0?'#ffc077':'#66d4ffbd');
+    }
+    glow(p,0,0,72,72,'#020d27');
+    disc(p,0,0,44,'#041b42de');
+    ellipse(p,0,0,44,44,0,'#8bdcff7a');
+    p.scale(2.24,2.24);
+    p.translate(-12,-12);
+    p.lineCap=p.lineJoin='round';
+    p.lineWidth=1.55;
+    p.strokeStyle='#e7ffff';
+    p.shadowColor='#00bdff';
+    p.shadowBlur=14;
+    drawIcon(p);
+    p.restore();
+  }
+
+  // Use the same source paths as the service links, including circles and rects.
+  function iconFor(article) {
+    const paths=[...article.querySelectorAll('h3 svg > *')].map(shape=>{
+      const n=attr=>Number(shape.getAttribute(attr));
+      const path=new Path2D(shape.getAttribute('d')||'');
+      if(shape.localName==='circle') path.arc(n('cx'),n('cy'),n('r'),0,tau);
+      if(shape.localName==='rect') path.rect(n('x'),n('y'),n('width'),n('height'));
+      return path;
+    });
+    return pen=>paths.forEach(path=>pen.stroke(path));
+  }
+  const icons=articles.map(iconFor);
+  const pad=n=>String(n).padStart(2,'0');
+  const wrap=i=>((i%total)+total)%total;
+  let position=0, target=0, frame=0, entered=false;
+  const buttons=articles.map((article,i)=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.append(...article.querySelector('h3').cloneNode(true).childNodes);
+    btn.setAttribute('aria-controls',article.id);
+    btn.addEventListener('click',()=>choose(i,true));
+    reel.append(btn);
+    return btn;
+  });
+  function delta(i,center) {
+    return wrap(i-center+total/2)-total/2;
+  }
+  function paint() {
+    for(const [i,btn] of buttons.entries()) {
+      const d=delta(i,position), k=abs(d);
+      const angle=min(k,3.5)*.44;
+      const y=Math.sign(d)*sin(angle)*(compact.matches?154:193);
+      const scale=1-.035*k-.018*k*k;
+      const opacity=(1-.1*k-.025*k*k)*min(1,(3-k)*1.5);
+      btn.style.visibility=k>=3?'hidden':'visible';
+      btn.style.opacity=max(0,opacity);
+      btn.style.transform='translateY(calc(-50% + '+y+'px)) rotateX('+(-d*15)+'deg) scale('+scale+')';
+      btn.style.zIndex=String(round((total-k)*10));
+    }
+    hologram(projection,position*.62,icons[wrap(round(position))]);
+  }
+  function spin(ms) {
+    cancelAnimationFrame(frame);
+    if(reduce.matches || !ms) {
+      position=target;
+      paint();
+      return;
+    }
+    const start=performance.now(), from=position;
+    function step(time) {
+      const t=min(1,max(0,(time-start)/ms));
+      position=target+(from-target)*(1-t)**3;
+      paint();
+      if(t<1) frame=requestAnimationFrame(step);
+    }
+    frame=requestAnimationFrame(step);
+  }
+  function choose(index,focus=false,ms=470) {
+    const i=wrap(index);
+    entered=true;
+    target=round(position+delta(i,position));
+    buttons.forEach((btn,k)=>{
+      btn.setAttribute('aria-pressed',String(k===i));
+      btn.tabIndex=k===i?0:-1;
+      articles[k].hidden=k!==i;
+    });
+    count.innerHTML=pad(i+1)+'<small>'+pad(total)+'</small>';
+    if(focus && abs(position-target)>=3) ms=0;
+    spin(position===target ? 0 : ms);
+    if(focus) buttons[i].focus({preventScroll:true});
+  }
+  prev.addEventListener('click',()=>choose(target-1));
+  next.addEventListener('click',()=>choose(target+1));
+  reel.addEventListener('keydown',event=>{
+    const keys={ArrowDown:target+1,ArrowUp:target-1,Home:0,End:total-1};
+    if(!Object.prototype.hasOwnProperty.call(keys,event.key)) return;
+    event.preventDefault();
+    choose(keys[event.key],true);
+  });
+
+  // A wheel gesture belongs to the reel only after the pointer rests on it.
+  // Leave wheel scrolling at both ends to the page.
+  let overSince=Infinity, lastWheel=-Infinity, waitUntil=0, movement=0;
+  reel.addEventListener('pointerenter',()=>{overSince=performance.now()});
+  reel.addEventListener('pointerleave',()=>{overSince=Infinity; movement=0});
+  reel.addEventListener('wheel',event=>{
+    const now=performance.now();
+    if(event.ctrlKey || event.metaKey || abs(event.deltaX)>abs(event.deltaY) ||
+       now-overSince<350 || !event.cancelable) return;
+    const dir=Math.sign(event.deltaY);
+    const current=wrap(target);
+    if(current+dir<0 || current+dir>=total) return;
+    event.preventDefault();
+    if(now-lastWheel>145 || Math.sign(movement)!==dir) movement=0;
+    lastWheel=now;
+    if(now<waitUntil) return;
+    movement+=event.deltaY*(event.deltaMode?30:1);
+    if(abs(movement)>=32) {
+      choose(target+dir,reel.contains(document.activeElement));
+      movement=0;
+      waitUntil=now+310;
+    }
+  },{passive:false});
+
+  let drag=null, blockClick=false;
+  reel.addEventListener('pointerdown',event=>{
+    if(event.button!==0 || !event.isPrimary) return;
+    blockClick=false;
+    drag={id:event.pointerId,y:event.clientY,start:target};
+  });
+  reel.addEventListener('pointermove',event=>{
+    if(!drag || event.pointerId!==drag.id) return;
+    const dy=drag.y-event.clientY;
+    if(!blockClick && abs(dy)<9) return;
+    entered=blockClick=true;
+    reel.setPointerCapture(event.pointerId);
+    cancelAnimationFrame(frame);
+    position=drag.start+dy/(compact.matches?64:82);
+    paint();
+  });
+  function release(event) {
+    if(!drag || drag.id!==event.pointerId) return;
+    drag=null;
+    if(blockClick) {
+      choose(round(position),false,240);
+    }
+  }
+  reel.addEventListener('pointerup',release);
+  reel.addEventListener('pointercancel',release);
+  reel.addEventListener('click',event=>{
+    if(blockClick && event.detail) {
+      event.stopPropagation();
+      blockClick=false;
+    }
+  },true);
+
+  function sizeStage() {
+    const {clientWidth:w,clientHeight:h}=stage;
+    if(!w || !h) return;
+    const ratio=min(1.5,devicePixelRatio,2100/w);
+    orbit.width=round(w*ratio);
+    orbit.height=round(h*ratio);
+    orbit.getContext('2d').setTransform(ratio,0,0,ratio,0,0);
+    drawOrbit(orbit,w,h);
+    paint();
+  }
+  section.classList.add('interactive');
+  section.querySelector('.service-details').setAttribute('aria-live','polite');
+  selector.hidden=projection.hidden=orbit.hidden=false;
+  choose(0,false,0);
+  entered=false;
+  new ResizeObserver(sizeStage).observe(stage);
+  const entry=new IntersectionObserver(([item])=>{
+    if(!item.isIntersecting) return;
+    entry.disconnect();
+    if(entered || reduce.matches) return;
+    entered=true;
+    position=-2.75;
+    buttons[0].removeAttribute('aria-pressed');
+    void buttons[0].offsetWidth;
+    choose(0,false,1050);
+  },{threshold:.46});
+  entry.observe(reel);
+  const auditButton=stage.querySelector('.audit .btn-sky');
+  const arrived=new IntersectionObserver(([item])=>{
+    if(!item.isIntersecting) return;
+    arrived.disconnect();
+    if(!reduce.matches) auditButton.classList.add('lit');
+  },{threshold:.95});
+  arrived.observe(auditButton);
 })();
 </script>
 </body>

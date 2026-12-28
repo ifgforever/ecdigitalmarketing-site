@@ -3,7 +3,7 @@
 
     python3 -I build.py
 
-site/ is plain HTML and CSS, so hosting it needs nothing from this file. site/styles.css, site/script.js and site/flight.js are
+site/ is plain HTML and CSS, so hosting it needs nothing from this file. the stylesheet and scripts are
 edited by hand. Running this overwrites hand edits to the HTML pages in site/.
 Every fact here is from the public ecdigitalmarketing.us site. Do not add prices, clients, reviews or results
 that Elías has not given.
@@ -191,9 +191,43 @@ def post_card(post, tag):
             f'<{tag}><a href="/{slug}/">{e(title)}</a></{tag}><p>{e(summary)}</p></article>')
 
 
+def service_reel():
+    """Keep every service and deep link available without the interactive reel."""
+    details = []
+    for item in SERVICES:
+        title = e(item["title"])
+        details.append(f'''<article data-icon="{item["icon"]}" id="detail-{item["id"]}">
+<h3>{icon(item["icon"])}{title}</h3>
+<p>{e(item["short"])}</p>
+<a class="textlink" href="/services/#{item["id"]}" aria-label="View service: {title}">View service {ARROW}</a>
+</article>''')
+    return f'''<section id="services" class="band star-services" aria-labelledby="services-heading">
+<div class="wrap">
+<div class="service-heading">
+<div><p class="eyebrow on-dark">Services</p>
+<h2 id="services-heading">Digital marketing, <span class="hl">made simple.</span></h2></div>
+<a class="textlink" href="/services/">See all services {ARROW}</a>
+</div>
+<div class="service-browser">
+<div class="selector" hidden>
+<div class="reel" role="group" aria-label="Choose a service" aria-describedby="reel-hint"></div>
+<div class="dial">
+<button type="button" aria-label="Previous service"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+<span aria-hidden="true"></span>
+<button type="button" aria-label="Next service"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+</div>
+<p id="reel-hint">Scroll or select a service</p>
+</div>
+<div class="service-display">
+<canvas class="projection" width="960" height="440" hidden aria-hidden="true"></canvas>
+<div class="service-details">{"".join(details)}</div>
+</div>
+</div>
+</div>
+</section>'''
+
+
 def home():
-    cards = "".join(f'<article class="card"><span class="ico">{icon(s["icon"])}</span>'
-                    f'<h3><a href="/services/#{s["id"]}">{e(s["title"])}</a></h3><p>{e(s["short"])}</p></article>' for s in SERVICES)
     work = "".join(todo("<p><b>Client or project name</b></p><p>What you did for them, in one line. Add a link to the work, "
                         "with the client’s OK.</p>") for _ in range(3))
     about = todo("<p>Two or three sentences about you: who you are, how long you have done this and the kind of businesses "
@@ -229,13 +263,11 @@ def home():
 </div>
 <div class="actions"><a class="btn btn-sky" href="/contact/#audit">Get a free audit</a><a class="call" href="tel:{TEL}">{icon("phone")} Call or text {PHONE}</a></div>
 </section>
-<section class="band paper" id="services"><div class="wrap">
-<p class="eyebrow">Services</p><h2>Digital marketing, made simple.</h2>
-<p class="intro">Pick one to start, or put them together as you grow.</p>
-<div class="grid g4">{cards}</div>
-<p class="more"><a class="textlink" href="/services/">See all services {ARROW}</a></p>
-</div></section>
+<div class="star-stage">
+<canvas class="orbit" aria-hidden="true" hidden></canvas>
+{service_reel()}
 {audit_band()}
+</div>
 <section class="band" id="about"><div class="wrap">
 <p class="eyebrow">About</p><h2>Who you’ll work with.</h2>
 <div class="grid">{about}</div>
@@ -341,7 +373,7 @@ PAGES = {
     "/": page("/", f"{NAME} | Social Media, Websites and SEO for Small Businesses",
               "Social media, websites and search marketing for Chicago small businesses. Ask for a free audit of your "
               "social media, Google profile and website.",
-              home(), extra_head=f'\n<script defer src="/flight.js"></script>\n<script type="application/ld+json">{LD}</script>'),
+              home(), extra_head=f'\n<script defer src="/flight.js"></script>\n<script defer src="/services.js"></script>\n<script type="application/ld+json">{LD}</script>'),
     "/services/": page("/services/", f"Digital Marketing Services | {NAME}",
                        "Social media, content, SEO, websites, logos, business cards, custom apps and AI tools for small businesses.",
                        services(), "/services/"),
@@ -379,6 +411,7 @@ show("/","");
 CSS = (SITE / "styles.css").read_text(encoding="utf-8")
 JS = (SITE / "script.js").read_text(encoding="utf-8")
 FLIGHT = (SITE / "flight.js").read_text(encoding="utf-8")
+REEL = (SITE / "services.js").read_text(encoding="utf-8")
 PREVIEW = "\n".join([
     '<!doctype html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="robots" content="noindex">',
@@ -387,7 +420,7 @@ PREVIEW = "\n".join([
     '<style>', CSS,
     '.pv{margin:0;padding:5px 12px;background:#142743;color:#cfeaff;text-align:center;font:500 .8125rem system-ui,sans-serif}',
     '</style>', '</head>', '<body>', f'<p class="pv">Preview of the new {NAME} site. Not live.</p>',
-    SECTIONS + '<script>', JS, PREVIEW_JS, FLIGHT + '</script>', '</body>', '</html>', ''])
+    SECTIONS + '<script>', JS, PREVIEW_JS, FLIGHT, REEL + '</script>', '</body>', '</html>', ''])
 # GitHub Pages serves docs/ and nothing else, so the preview has a link that opens in a browser.
 DOCS = ROOT / "docs"
 DOCS.mkdir(exist_ok=True)
