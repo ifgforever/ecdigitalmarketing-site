@@ -3,7 +3,7 @@
 
     python3 -I build.py
 
-site/ is plain HTML and CSS, so hosting it needs nothing from this file. site/styles.css and site/script.js are
+site/ is plain HTML and CSS, so hosting it needs nothing from this file. site/styles.css, site/script.js and site/flight.js are
 edited by hand. Running this overwrites hand edits to the HTML pages in site/.
 Every fact here is from the public ecdigitalmarketing.us site. Do not add prices, clients, reviews or results
 that Elías has not given.
@@ -199,16 +199,36 @@ def home():
     about = todo("<p>Two or three sentences about you: who you are, how long you have done this and the kind of businesses "
                  "you help. A photo of you goes here too.</p>")
     posts = "".join(post_card(p, "h3") for p in POSTS[:3])
-    return f'''<section class="hero"><div class="wrap">
-<h1>Grow your business in the <span class="hl">digital world.</span><span class="cursor" aria-hidden="true">_</span></h1>
-<p class="lede">Social media, websites and search marketing for Chicago small businesses. Clear advice, real work and results you can measure.</p>
-<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Get a free audit</a><a class="btn btn-ghost" href="tel:{TEL}">Call or text {PHONE}</a></div>
-<ol class="trio">
-<li><span class="num" aria-hidden="true">01</span><h2>Get seen</h2><p>Show up where customers look: search, maps and social media.</p></li>
-<li><span class="num" aria-hidden="true">02</span><h2>Get engaged</h2><p>Give people a reason to follow, reply and come back.</p></li>
-<li><span class="num" aria-hidden="true">03</span><h2>Get results</h2><p>Turn that attention into calls, messages and sales you can count.</p></li>
-</ol>
-</div></section>
+    stops = [
+        ("Get seen", "Show up where customers look: search, maps and social media.",
+         '<path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.5"/>'),
+        ("Get engaged", "Give people a reason to follow, reply and come back.",
+         '<path d="M3 4h14v11H8l-5 4zM8 8h5M8 11h3M20 9h2v11l-4-2h-7"/>'),
+        ("Get results", "Turn that attention into calls, messages and sales you can count.",
+         '<path d="M4 20v-4m6 4v-8m6 8V9m5 11V5M3 12l6-6 4 1 6-5"/>'),
+    ]
+    panels, controls = [], []
+    for i, (label, caption, symbol) in enumerate(stops, 1):
+        panels.append(f'''<li id="stop-{i}">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">{symbol}</svg>
+<span class="num" aria-hidden="true">0{i} <span>/ 03</span></span>
+<h2>{label}</h2><p>{caption}</p></li>''')
+        controls.append(f'<button type="button" aria-controls="stop-{i}"><span>0{i}</span> {label}<i></i></button>')
+    return f'''<section class="hero" aria-label="Digital marketing">
+<canvas class="tunnel" hidden aria-hidden="true"></canvas>
+<div class="wrap flight-title">
+<h1>Grow your business<br>in the <span class="hl">digital world.</span></h1>
+<p class="lede">Social media, websites and search marketing for Chicago small businesses.</p>
+</div>
+<ol class="trio">{"".join(panels)}</ol>
+<div class="flight-controls" hidden role="group" aria-label="Flight controls">
+<button type="button" class="playback" aria-label="Pause flight">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+</button>
+{"".join(controls)}
+</div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Get a free audit</a><a class="call" href="tel:{TEL}">{icon("phone")} Call or text {PHONE}</a></div>
+</section>
 <section class="band paper" id="services"><div class="wrap">
 <p class="eyebrow">Services</p><h2>Digital marketing, made simple.</h2>
 <p class="intro">Pick one to start, or put them together as you grow.</p>
@@ -321,7 +341,7 @@ PAGES = {
     "/": page("/", f"{NAME} | Social Media, Websites and SEO for Small Businesses",
               "Social media, websites and search marketing for Chicago small businesses. Ask for a free audit of your "
               "social media, Google profile and website.",
-              home(), extra_head=f'\n<script type="application/ld+json">{LD}</script>'),
+              home(), extra_head=f'\n<script defer src="/flight.js"></script>\n<script type="application/ld+json">{LD}</script>'),
     "/services/": page("/services/", f"Digital Marketing Services | {NAME}",
                        "Social media, content, SEO, websites, logos, business cards, custom apps and AI tools for small businesses.",
                        services(), "/services/"),
@@ -358,15 +378,16 @@ show("/","");
 '''
 CSS = (SITE / "styles.css").read_text(encoding="utf-8")
 JS = (SITE / "script.js").read_text(encoding="utf-8")
+FLIGHT = (SITE / "flight.js").read_text(encoding="utf-8")
 PREVIEW = "\n".join([
     '<!doctype html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="robots" content="noindex">',
     f'<title>Preview: {NAME}</title>',
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&amp;display=swap">',
     '<style>', CSS,
-    '.pv{margin:0;padding:8px 12px;background:#7a4f00;color:#fff;text-align:center;font:600 .9rem system-ui,sans-serif}',
+    '.pv{margin:0;padding:5px 12px;background:#142743;color:#cfeaff;text-align:center;font:500 .8125rem system-ui,sans-serif}',
     '</style>', '</head>', '<body>', f'<p class="pv">Preview of the new {NAME} site. Not live.</p>',
-    SECTIONS + '<script>', JS, PREVIEW_JS + '</script>', '</body>', '</html>', ''])
+    SECTIONS + '<script>', JS, PREVIEW_JS, FLIGHT + '</script>', '</body>', '</html>', ''])
 # GitHub Pages serves docs/ and nothing else, so the preview has a link that opens in a browser.
 DOCS = ROOT / "docs"
 DOCS.mkdir(exist_ok=True)
