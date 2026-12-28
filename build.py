@@ -8,6 +8,7 @@ edited by hand. Running this overwrites hand edits to the HTML pages in site/.
 Every fact here is from the public ecdigitalmarketing.us site. Do not add prices, clients, reviews or results
 that Elías has not given.
 """
+import base64
 import html
 import json
 from pathlib import Path
@@ -185,6 +186,32 @@ def audit_band():
 </div></section>'''
 
 
+def audit_offer():
+    """The home page offers two actions over the host's outstretched hands."""
+    return f'''<section class="audit offer" id="free-audit" aria-labelledby="offer-title">
+<div class="wrap offer-intro">
+<h2 id="offer-title">From scrolls <span>to sales.</span></h2>
+<p>We’ll review your website, Google Business Profile and social media for free.
+You’ll see what’s working and what to fix first.</p>
+</div>
+<div class="offer-scene">
+<img class="offer-host" alt="" src="/flight-officer.webp" width="1250" height="625" decoding="async">
+<a class="offer-link request" href="/contact/#audit">
+<span class="offer-label">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M18 27H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l6 6v4M18 3v7h7M10 20v-4m4 2v-6"/>
+<circle cx="22" cy="21" r="5.5"/><path d="m26 25 4 4"/>
+</svg>
+<span>Get a free audit</span></span></a>
+<a class="offer-link dial-phone" href="tel:{TEL}">
+<span class="offer-label">{icon("phone")}<span>Call <b>{PHONE.replace("-", "&#8209;")}</b></span></span></a>
+<button class="host-motion" type="button" hidden aria-label="Pause alien animation">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+</button>
+</div>
+</section>'''
+
+
 def post_card(post, tag):
     slug, title, iso, shown, summary = post
     return (f'<article class="card post"><p class="date"><time datetime="{iso}">{shown}</time></p>'
@@ -266,7 +293,7 @@ def home():
 <div class="star-stage">
 <canvas class="orbit" aria-hidden="true" hidden></canvas>
 {service_reel()}
-{audit_band()}
+{audit_offer()}
 </div>
 <section class="band" id="about"><div class="wrap">
 <p class="eyebrow">About</p><h2>Who you’ll work with.</h2>
@@ -373,7 +400,7 @@ PAGES = {
     "/": page("/", f"{NAME} | Social Media, Websites and SEO for Small Businesses",
               "Social media, websites and search marketing for Chicago small businesses. Ask for a free audit of your "
               "social media, Google profile and website.",
-              home(), extra_head=f'\n<script defer src="/flight.js"></script>\n<script defer src="/services.js"></script>\n<script type="application/ld+json">{LD}</script>'),
+              home(), extra_head=f'\n<script defer src="/flight.js"></script>\n<script defer src="/services.js"></script>\n<script defer src="/officer.js"></script>\n<script type="application/ld+json">{LD}</script>'),
     "/services/": page("/services/", f"Digital Marketing Services | {NAME}",
                        "Social media, content, SEO, websites, logos, business cards, custom apps and AI tools for small businesses.",
                        services(), "/services/"),
@@ -397,6 +424,9 @@ urls = "".join(f"<url><loc>{DOMAIN}{path}</loc></url>\n" for path in PAGES)
 
 # The preview: every page in one file, for looking at the design without hosting the site.
 SECTIONS = "".join(f'<div data-page="{path}" hidden>{body}</div>\n' for path, (_, body) in PAGES.items())
+# Keep the preview portable, including when opened directly from disk.
+officer = base64.b64encode((SITE / "flight-officer.webp").read_bytes()).decode("ascii")
+SECTIONS = SECTIONS.replace('src="/flight-officer.webp"', f'src="data:image/webp;base64,{officer}"')
 PREVIEW_JS = '''
 var pages={};document.querySelectorAll("[data-page]").forEach(function(p){pages[p.dataset.page]=p});
 function show(path,hash){var t=pages[path]||pages["/"];Object.keys(pages).forEach(function(k){pages[k].hidden=pages[k]!==t});
@@ -412,6 +442,7 @@ CSS = (SITE / "styles.css").read_text(encoding="utf-8")
 JS = (SITE / "script.js").read_text(encoding="utf-8")
 FLIGHT = (SITE / "flight.js").read_text(encoding="utf-8")
 REEL = (SITE / "services.js").read_text(encoding="utf-8")
+OFFICER = (SITE / "officer.js").read_text(encoding="utf-8")
 PREVIEW = "\n".join([
     '<!doctype html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="robots" content="noindex">',
@@ -420,7 +451,7 @@ PREVIEW = "\n".join([
     '<style>', CSS,
     '.pv{margin:0;padding:5px 12px;background:#142743;color:#cfeaff;text-align:center;font:500 .8125rem system-ui,sans-serif}',
     '</style>', '</head>', '<body>', f'<p class="pv">Preview of the new {NAME} site. Not live.</p>',
-    SECTIONS + '<script>', JS, PREVIEW_JS, FLIGHT, REEL + '</script>', '</body>', '</html>', ''])
+    SECTIONS + '<script>', JS, PREVIEW_JS, FLIGHT, REEL, OFFICER + '</script>', '</body>', '</html>', ''])
 # GitHub Pages serves docs/ and nothing else, so the preview has a link that opens in a browser.
 DOCS = ROOT / "docs"
 DOCS.mkdir(exist_ok=True)

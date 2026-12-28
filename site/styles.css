@@ -264,15 +264,58 @@ h3{font-size:1.15rem;line-height:1.3}
 .service-details h3{display:flex;align-items:center;gap:12px;font-size:1.2rem}
 .service-details h3 svg{color:var(--sky);flex:none}
 .service-details p{font-size:1.0625rem;line-height:1.5;color:#d1e4fc;margin:10px 0 4px;text-wrap:pretty}
-.star-stage .audit{position:relative;background:transparent;padding:0 0 clamp(128px,14vw,200px)}
-.star-stage .audit-in{position:relative;padding-top:clamp(38px,5vw,72px);border-top:1px solid #639ed65c;grid-template-columns:1.7fr 1fr}
-.star-stage .audit-in:before{content:"";position:absolute;top:-2px;left:0;width:70px;height:3px;background:#77daff;box-shadow:0 0 14px #24aaff}
-.star-stage .audit h2{letter-spacing:-.05em}
-.star-stage .audit h2 span{color:#77daff}
-.star-stage .audit .btn-ghost{background:#05132bc9;border:1px solid #7aa7cd}
-.star-stage .audit .btn-ghost:hover{border-color:white;background:#123761}
-.star-stage .btn-sky{position:relative;overflow:hidden;box-shadow:0 0 24px #128dff30}
-.star-stage .btn-sky.lit:after{content:"";position:absolute;inset:0;transform:translateX(-110%);pointer-events:none;background:linear-gradient(106deg,transparent 34%,#ffffff66 50%,transparent 65%);animation:scan-service 1.3s ease-out .25s both}
+/* Both actions are ordinary links. The projected light is decorative. */
+.star-stage .offer{padding:0 0 clamp(84px,9.2vw,130px);background:transparent;text-align:center}
+.offer-intro{border-top:1px solid #639ed65c;padding-top:clamp(40px,4.6vw,68px)}
+.offer-intro h2{font-size:clamp(1.6rem,4.2vw,3.5rem);letter-spacing:-.06em}
+.offer-intro h2 span{display:inline;color:#77daff}
+.offer-intro p:not(.eyebrow){margin:16px auto 0;max-width:62ch;text-wrap:balance;line-height:1.55;font-size:clamp(1rem,1.4vw,1.2rem)}
+.offer-scene{position:relative;isolation:isolate;container-type:inline-size;max-width:1120px;width:calc(100% - 32px);margin:24px auto 0}
+.offer-host{display:block;width:72%;margin:auto;height:auto;pointer-events:none;mask-image:linear-gradient(#000 84%,transparent 100%)}
+.offer-link{--light-height:5.6cqw;--beam:rgb(73 223 255);position:absolute;bottom:54%;width:29%;display:flex;justify-content:center;text-decoration:none;color:white;border-radius:9px;outline-offset:6px}
+.offer-link.request{left:5.6%}
+.offer-link.dial-phone{right:5.6%}
+.offer-link:before,.offer-link:after{content:"";position:absolute;pointer-events:none;left:50%;transform:translate(calc(-50% + var(--reach-x,0px)),var(--reach-y,0px));z-index:-1}
+.offer-link:before{top:92%;width:93%;height:var(--light-height);clip-path:polygon(0 0,100% 0,59% 100%,41% 100%);background:linear-gradient(#00c6ff1a,#28baff21 35%,#25cdff73 86%,#bffaffca)}
+.offer-link:after{top:calc(92% + var(--light-height) - 3px);width:24%;height:5px;box-shadow:0 0 9px 3px var(--beam),0 0 24px 7px #0af9;background:white;border-radius:50%}
+.offer-label{position:relative;isolation:isolate;overflow:hidden;border:1px solid #72defe;box-shadow:0 0 22px #24aaff52,inset 0 0 20px #17adff33;
+  display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:18px 8px;border-radius:8px;
+  transform-origin:50% 100%;transform:translate(var(--reach-x,0px),var(--reach-y,0px)) scale(var(--near,1));
+  font:700 clamp(1rem,1.7vw,1.19rem)/1.25 var(--sans);background:linear-gradient(125deg,#0c4875f5,#062149f5);transition:box-shadow .24s}
+.offer-label b{white-space:nowrap}
+.offer-label svg{width:1.5em;height:1.5em;flex:none;filter:drop-shadow(0 0 5px #66d9ff9c);color:#8af6ff}
+.request .offer-label{background:linear-gradient(120deg,#97f3ff,#59bfff);color:#021735;border-color:#d9fcff}
+.request svg{color:inherit;filter:none}
+.offer-link:is(:hover,:focus-visible,.presented) .offer-label{box-shadow:0 0 30px #29caff99,inset 0 0 18px #91ebff44;border-color:white}
+.offer-link.presented .offer-label:after{content:"";position:absolute;inset:0;transform:translateX(-110%);pointer-events:none;background:linear-gradient(106deg,transparent 34%,#ffffff76 50%,transparent 65%);animation:scan-service 1.12s ease-out both}
+.offer-link:focus-visible{outline:0}
+.offer-link:focus-visible .offer-label{outline:3px solid #fff;outline-offset:4px}
+.host-motion:not([hidden]){display:grid;place-items:center;position:absolute;right:1%;bottom:5%;height:44px;width:44px;color:#bfecff;background:#061c3dc9;border:1px solid #67b8e9;border-radius:50%;cursor:pointer}
+.host-motion:hover{background:#15416c;color:white}
+@media(max-width:920px){
+  .offer-label{flex-direction:column;gap:5px;font-size:clamp(.93rem,2.1vw,1.15rem);padding:11px 3px}
+  .offer-link{width:31%}
+  .offer-link.request{left:4%}
+  .offer-link.dial-phone{right:4%}
+}
+@media(max-width:650px){
+  .star-stage .offer{padding-bottom:68px}
+  .offer-intro p:not(.eyebrow){font-size:1rem;line-height:1.45}
+  .offer-scene{width:calc(100% - 14px);margin-top:56px}
+  .host-motion:not([hidden]){bottom:-51px;right:1.5%}
+  .offer-host{width:79%}
+  .offer-link{width:32.5%;--light-height:6.1cqw}
+  .offer-link.request{left:.55%}
+  .offer-link.dial-phone{right:.55%}
+  .offer-label{font-size:clamp(.9rem,3.55vw,1rem);min-height:88px;gap:5px;padding:7px 3px;line-height:1.24}
+  .offer-label b{display:block;white-space:normal;font-size:clamp(.875rem,3.4vw,1rem)}
+  .request .offer-label>span{max-width:8ch;text-wrap:balance}
+}
+@media(max-width:400px){
+  .offer-intro h2{font-size:clamp(1.25rem,6.25vw,1.5rem)}
+  .offer-scene{margin-top:82px}
+  .offer-label{min-height:102px}
+}
 @media screen{
   .interactive .service-browser{display:grid;grid-template-columns:1.03fr 1fr;align-items:center;column-gap:clamp(32px,6vw,92px)}
   .selector{display:grid;grid-template-columns:1fr 50px;column-gap:18px;align-items:center;min-width:0}
@@ -310,8 +353,6 @@ h3{font-size:1.15rem;line-height:1.3}
   .interactive h3 svg{display:none}
   .interactive article p{max-width:39ch;text-wrap:balance;margin:10px auto 8px}
   @media(max-width:900px){
-    .star-stage .audit-in{grid-template-columns:1fr}
-    .star-stage .audit .btn{flex:1}
     .interactive .service-browser{column-gap:24px}
     .selector{column-gap:10px}
   }
@@ -333,9 +374,6 @@ h3{font-size:1.15rem;line-height:1.3}
     .projection{width:min(90%,350px)}
     .interactive h3{font-size:clamp(1.22rem,6vw,1.5rem)}
     .interactive article p{font-size:1rem}
-    .star-stage .audit h2{font-size:clamp(1.38rem,5.7vw,1.7rem)}
-    .star-stage .audit p:not(.eyebrow){font-size:1rem}
-    .star-stage .audit{padding-bottom:118px}
   }
 }
 @media print{

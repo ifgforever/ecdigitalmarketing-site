@@ -9,7 +9,7 @@ HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
 
 - `site/` is the website: Home, Services, Blog, Contact, and a page for each of the six December 2026 posts, at
   the same addresses as today. It has one stylesheet (`styles.css`), `script.js`, the homepage scripts
-  (`flight.js` and `services.js`),
+  (`flight.js`, `services.js` and `officer.js`), the character art (`flight-officer.webp`),
   `sitemap.xml` and `robots.txt`.
 - `docs/index.html` is a preview of the whole site in one file. It opens in a browser at
   https://ifgforever.github.io/ecdigitalmarketing-site/ and is marked as a preview, not the live site.
@@ -25,6 +25,10 @@ HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
   or pressing Up/Down, Home or End with a service focused. The reel stops on the selected service.
   The full list remains available through "See all services" or without JavaScript. The selector and audit
   share the orbital backdrop on the homepage. Their text and links come from `build.py`.
+- At `/#free-audit`, the alien presents the free audit and phone number in turn. Hover or focus to hold
+  one choice, or pause the animation. The two links work with motion off and without JavaScript. Edit
+  the offer copy in `audit_offer()` in `build.py`. The character's arm and head positions in `site/officer.js`
+  use the 1250 × 625 artwork. The build embeds that WebP in the one-file preview.
 - Services is in the menu on every page.
 - The free audit is the main button on every page.
 - The eight services are grouped in four pairs and written in plain words.
