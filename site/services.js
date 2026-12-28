@@ -351,11 +351,4 @@
     choose(0,false,1050);
   },{threshold:.46});
   entry.observe(reel);
-  const auditButton=stage.querySelector('.audit .btn-sky');
-  const arrived=new IntersectionObserver(([item])=>{
-    if(!item.isIntersecting) return;
-    arrived.disconnect();
-    if(!reduce.matches) auditButton.classList.add('lit');
-  },{threshold:.95});
-  arrived.observe(auditButton);
 })();
