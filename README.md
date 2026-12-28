@@ -8,7 +8,8 @@ HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
 ## What is in this folder
 
 - `site/` is the website: Home, Services, Blog, Contact, and a page for each of the six December 2026 posts, at
-  the same addresses as today. It has one stylesheet (`styles.css`), `script.js`, the homepage animation (`flight.js`),
+  the same addresses as today. It has one stylesheet (`styles.css`), `script.js`, the homepage scripts
+  (`flight.js` and `services.js`),
   `sitemap.xml` and `robots.txt`.
 - `docs/index.html` is a preview of the whole site in one file. It opens in a browser at
   https://ifgforever.github.io/ecdigitalmarketing-site/ and is marked as a preview, not the live site.
@@ -20,6 +21,10 @@ HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
   pace. The flight starts paused with reduced motion enabled and stops rendering when offscreen. Without
   JavaScript the three captions appear together. Edit the stops in `home()` in `build.py`, the scene in
   `site/flight.js` and the layout in `site/styles.css`. Run `python3 -I build.py` to refresh both versions.
+- Below the flight, select a service by clicking, using the dial, dragging, swiping, scrolling over the reel,
+  or pressing Up/Down, Home or End with a service focused. The reel stops on the selected service.
+  The full list remains available through "See all services" or without JavaScript. The selector and audit
+  share the orbital backdrop on the homepage. Their text and links come from `build.py`.
 - Services is in the menu on every page.
 - The free audit is the main button on every page.
 - The eight services are grouped in four pairs and written in plain words.
