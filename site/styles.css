@@ -136,12 +136,10 @@ h3{font-size:1.15rem;line-height:1.3}
 .eyebrow.on-dark{color:var(--sky)}
 .eyebrow a{color:inherit}
 .intro{max-width:60ch;margin-top:14px;font-size:1.1rem;color:var(--muted)}
-.sub{margin-top:44px;font:700 1.3rem/1.2 var(--mono)}
 .grid{display:grid;gap:18px;margin-top:36px}
 .g4{grid-template-columns:repeat(4,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g2{grid-template-columns:repeat(2,1fr)}
-.sub + .grid{margin-top:18px}
 .grid.flush{margin-top:0}
 .more{margin-top:26px}
 .textlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-underline-offset:4px}
@@ -380,4 +378,32 @@ h3{font-size:1.15rem;line-height:1.3}
   .star-stage,.star-stage .textlink,.star-stage p,.star-stage .hl{background:white;color:black}
   .star-stage canvas,.selector{display:none}
   .service-details [hidden]{display:block}
+}
+
+/* Below the horizon. Reframe the three equal panels of one photo for narrow screens. */
+.profile{background:linear-gradient(#030a19,#071934 65%,#040c1d);color:white;padding:clamp(42px,5vw,76px) 0 clamp(56px,6vw,88px)}
+.profile .wrap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:clamp(22px,3vw,42px) 18px}
+.profile h2{font-size:clamp(1.7rem,4.1vw,3.5rem);letter-spacing:-.055em}
+.profile .textlink{grid-area:1/2;color:#95e7ff;text-decoration:none}
+.profile .textlink:hover{color:white;text-decoration:underline}
+.profile .textlink:focus-visible{outline-color:var(--sky)}
+.portraits{
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.5vw,7px);
+  background:linear-gradient(110deg,#08172e 22%,#3b96c6 37%,#08172e 50%,#3b96c6 63%,#08172e 78%);
+  box-shadow:0 22px 60px #01061180;overflow:hidden
+}
+.portraits span{min-width:0;background:url("/elias.webp") var(--x) 5% / 302% auto no-repeat;aspect-ratio:4/5}
+.sunset{--x:0%;margin-right:-10%;clip-path:polygon(0 0,100% 0,86.36% 100%,0 100%)}
+.galaxy{--x:50%;margin-inline:-5%;clip-path:polygon(13.64% 0,100% 0,86.36% 100%,0 100%)}
+.tunnel-lights{--x:100%;margin-left:-10%;clip-path:polygon(13.64% 0,100% 0,100% 100%,0 100%)}
+@media(max-width:660px){
+  .profile .wrap{display:flex;flex-direction:column;align-items:start;gap:18px}
+  .profile h2{font-size:clamp(1.48rem,6.9vw,2.7rem)}
+  .portraits{width:100%;grid-template-columns:1fr 1fr;background:#0a2340}
+  .portraits span{margin:0;clip-path:none;aspect-ratio:3/4}
+  .portraits .galaxy{grid-column:1/-1;grid-row:1;aspect-ratio:1}
+}
+@media print{
+  .profile,.profile .hl,.profile .textlink,.profile .eyebrow{background:white;color:black}
+  .portraits{display:none}
 }
