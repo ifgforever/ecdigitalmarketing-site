@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview: EC Digital Marketing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&amp;display=swap">
+<style>
+/* EC Digital Marketing. One stylesheet, no build step.
+   Colors and the headline font come from the current site: navy, royal blue, sky blue, Source Code Pro. */
+:root{
+  --ink:#0a1020; --navy:#101840; --blue:#2a5bd7; --blue-d:#1f47ad; --sky:#5ebbff; --sky-l:#9bd5ff;
+  --ice:#eaf3fb; --paper:#f5f8fc; --line:#d6dfea; --text:#1b1c1d; --muted:#56585e; --on-dark:#c7d3e6;
+  --mono:"Source Code Pro",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.6 var(--sans);color:var(--text);background:#fff}
+svg{display:block}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--blue)}
+h1,h2{font-family:var(--mono);font-weight:700;letter-spacing:-.02em;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw + .5rem,4rem)}
+h2{font-size:clamp(1.5rem,2vw + 1rem,2.3rem)}
+h3{font-size:1.15rem;line-height:1.3}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.top :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.audit :focus-visible,.foot :focus-visible{outline-color:var(--sky)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.narrow{max-width:760px}
+.skip{position:absolute;left:12px;top:-80px;z-index:10;background:#fff;color:var(--ink);padding:10px 14px;border-radius:6px;font-weight:700}
+.skip:focus{top:12px}
+
+/* Header */
+.top{background:var(--ink);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;padding:14px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--mono);font-weight:700;color:#fff;text-decoration:none}
+.brand-ec{font-size:1.55rem;letter-spacing:-.04em;color:var(--sky)}
+.brand-name{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.top nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.top nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:8px;color:var(--on-dark);font-weight:600;text-decoration:none}
+.top nav a:not(.btn):hover,.top nav a[aria-current]{color:#fff}
+.top nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--sky);border-radius:0}
+.top nav .btn{margin-left:8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:2px solid transparent;border-radius:10px;font:700 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
+.btn-sm{min-height:44px;padding:8px 16px;font-size:.95rem}
+.btn-sky{background:var(--sky);color:var(--ink)}
+.btn-sky:hover{background:var(--sky-l)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* Home hero: the "digital world" backdrop is drawn in CSS, so there is no image to load */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:#fff;text-align:center;padding:clamp(56px,9vw,112px) 0 clamp(48px,7vw,88px)}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero:before{background:radial-gradient(62% 58% at 50% 34%,rgba(42,91,215,.62),transparent 72%),radial-gradient(28% 26% at 50% 34%,rgba(94,187,255,.2),transparent 70%)}
+.hero:after{
+  background:repeating-conic-gradient(from 0deg at 50% 34%,rgba(94,187,255,.3) 0 .3deg,transparent .3deg 4.5deg),
+             repeating-conic-gradient(from 1.7deg at 50% 34%,rgba(155,213,255,.17) 0 .18deg,transparent .18deg 2.9deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 34%,transparent 0 16%,#000 48%,transparent 88%);
+          mask-image:radial-gradient(circle at 50% 34%,transparent 0 16%,#000 48%,transparent 88%);
+}
+.hero h1{max-width:20ch;margin-inline:auto}
+.hl{color:var(--sky)}
+.cursor{color:var(--sky);animation:blink 1s steps(1) 4}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:46ch;margin:22px auto 0;font-size:clamp(1.05rem,.5vw + 1rem,1.3rem);color:var(--on-dark)}
+.hero .actions{justify-content:center}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,72px);text-align:left}
+.trio li{padding:22px 22px 24px;border:1px solid rgba(155,213,255,.3);border-radius:14px;background:rgba(10,16,32,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.trio .num{font:700 .85rem var(--mono);letter-spacing:.08em;color:var(--sky)}
+.trio h2{margin:8px 0 6px;font-size:1.35rem}
+.trio p{color:var(--on-dark);font-size:1rem}
+
+/* Inner page top */
+.page-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(40px,6vw,72px) 0}
+.page-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(52% 130% at 88% 0%,rgba(42,91,215,.6),transparent 70%)}
+.page-hero h1{max-width:24ch;font-size:clamp(1.85rem,3.4vw + .8rem,3.1rem)}
+.page-hero .lede{margin-left:0;max-width:58ch}
+.meta{margin-top:16px;font:500 .9rem var(--mono);color:var(--on-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid rgba(155,213,255,.45);border-radius:999px;color:#fff;font-size:.95rem;font-weight:600;text-decoration:none}
+.chips a:hover{border-color:var(--sky);background:rgba(255,255,255,.1)}
+
+/* Sections */
+.band{padding:clamp(52px,7vw,92px) 0}
+.paper{background:var(--paper)}
+.eyebrow{margin-bottom:12px;font:700 .8rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.eyebrow:before{content:"// ";content:"// " / "";opacity:.65}
+.eyebrow.on-dark{color:var(--sky)}
+.eyebrow a{color:inherit}
+.intro{max-width:60ch;margin-top:14px;font-size:1.1rem;color:var(--muted)}
+.sub{margin-top:44px;font:700 1.3rem/1.2 var(--mono)}
+.grid{display:grid;gap:18px;margin-top:36px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.sub + .grid{margin-top:18px}
+.grid.flush{margin-top:0}
+.more{margin-top:26px}
+.textlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-underline-offset:4px}
+.textlink svg{width:18px;height:18px}
+
+/* Cards */
+.card{position:relative;padding:24px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.card:hover,.card:focus-within{border-color:var(--blue);box-shadow:0 12px 28px -20px rgba(16,24,64,.5)}
+.card h3 a,.card h2 a{color:var(--text);text-decoration:none}
+.card h3 a:after,.card h2 a:after{content:"";position:absolute;inset:0;border-radius:14px}
+.card:hover h3 a,.card:hover h2 a{color:var(--blue)}
+.card p{margin-top:8px;font-size:1rem;color:var(--muted)}
+.card .date{margin:0 0 8px;font:500 .8rem var(--mono);letter-spacing:.04em}
+.post h2{font:700 1.2rem/1.3 var(--sans);letter-spacing:0}
+.ico{display:inline-grid;place-items:center;width:46px;height:46px;margin-bottom:16px;border-radius:12px;background:var(--ice);color:var(--blue)}
+.ico svg{width:24px;height:24px}
+
+/* Free audit band */
+.audit{padding:clamp(48px,6vw,80px) 0;background:linear-gradient(120deg,var(--navy),#17307a 62%,var(--blue));color:#fff}
+.audit-in{display:grid;grid-template-columns:1.6fr 1fr;gap:32px 48px;align-items:center}
+.audit h2 span{display:block;color:var(--sky-l)}
+.audit p:not(.eyebrow){max-width:56ch;margin-top:14px;color:#dbe6f7}
+.audit .actions{flex-direction:column;align-items:stretch;margin-top:0}
+
+/* Notes for the owner: remove each one as it is filled in */
+.todo{padding:20px 22px;border:2px dashed #b77900;border-radius:14px;background:#fff8e6;color:#3d2a00}
+.todo-tag{margin-bottom:8px;font:700 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7a4f00}
+.todo p + p{margin-top:6px}
+.todo a{color:#7a4f00;font-weight:700}
+
+/* Services page */
+.svc-full{padding:28px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.svc-full h3{font-size:1.35rem}
+.svc-full > p{margin-top:10px;color:var(--muted)}
+.svc-full .list-label{margin-top:20px;font:700 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ticks{display:grid;gap:8px;margin:12px 0 14px}
+.ticks li{position:relative;padding-left:28px}
+.ticks li:before{content:"";position:absolute;left:2px;top:.5em;width:13px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+:target{scroll-margin-top:24px}
+.svc-full:target{border-color:var(--blue);box-shadow:0 0 0 4px var(--ice)}
+
+/* Blog post */
+.prose{font-size:1.1rem}
+.prose > * + *{margin-top:1.1em}
+.dek{font-size:1.25rem;color:var(--muted)}
+
+/* Contact */
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.reach{display:grid;gap:12px;margin-top:22px}
+.reach a{display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none}
+.reach a:hover{border-color:var(--blue)}
+.reach .ico{flex:none;margin:0}
+.reach b{display:block}
+.reach small{font-size:.92rem;color:var(--muted)}
+.form{display:grid;gap:8px;margin-top:22px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.form label{margin-top:10px;font-weight:700}
+.form label:first-child{margin-top:0}
+.opt{font-weight:400;color:var(--muted)}
+.form input:not([type=checkbox]),.form textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #7d8796;border-radius:10px;background:#fff;font:inherit;color:inherit}
+.form textarea{resize:vertical}
+.form .check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-weight:600}
+.check input{flex:none;width:22px;height:22px;accent-color:var(--blue)}
+.form .btn{justify-self:start;margin-top:8px}
+.hint{font-size:.92rem;color:var(--muted)}
+
+/* Footer */
+.foot{padding:56px 0 28px;background:var(--ink);color:var(--on-dark)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.foot h2{margin-bottom:8px;font:700 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:3px}
+.foot .tag{max-width:30ch;margin-top:6px}
+.foot small{font-size:.92rem}
+.foot-end{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:.92rem}
+
+@media (max-width:960px){
+  .g4,.g3{grid-template-columns:repeat(2,1fr)}
+  .audit-in,.split{grid-template-columns:1fr}
+  .audit .actions{flex-direction:row}
+}
+@media (max-width:640px){
+  .g4,.g3,.g2,.trio,.foot-grid{grid-template-columns:1fr}
+  .bar{padding:8px 0 10px}
+  .top nav{width:100%}
+  .top nav a:not(.btn){padding:10px 9px}
+  .top nav a:not(.btn):first-child{padding-left:0}
+  .top nav .btn{margin-left:auto}
+  .hero .actions .btn,.audit .actions .btn{width:100%}
+  .audit .actions{flex-direction:column}
+  .card,.svc-full,.form{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+@media print{
+  .top nav,.audit,.hero:before,.hero:after,.page-hero:before{display:none}
+  .hero,.page-hero,.top,.foot{background:#fff;color:#000}
+}
+
+.pv{margin:0;padding:8px 12px;background:#7a4f00;color:#fff;text-align:center;font:600 .9rem system-ui,sans-serif}
+</style>
+</head>
+<body>
+<p class="pv">Preview of the new EC Digital Marketing site. Not live.</p>
+<div data-page="/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<h1>Grow your business in the <span class="hl">digital world.</span><span class="cursor" aria-hidden="true">_</span></h1>
+<p class="lede">Social media, websites and search marketing for Chicago small businesses. Clear advice, real work and results you can measure.</p>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Get a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+<ol class="trio">
+<li><span class="num" aria-hidden="true">01</span><h2>Get seen</h2><p>Show up where customers look: search, maps and social media.</p></li>
+<li><span class="num" aria-hidden="true">02</span><h2>Get engaged</h2><p>Give people a reason to follow, reply and come back.</p></li>
+<li><span class="num" aria-hidden="true">03</span><h2>Get results</h2><p>Turn that attention into calls, messages and sales you can count.</p></li>
+</ol>
+</div></section>
+<section class="band paper" id="services"><div class="wrap">
+<p class="eyebrow">Services</p><h2>Digital marketing, made simple.</h2>
+<p class="intro">Pick one to start, or put them together as you grow.</p>
+<div class="grid g4"><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></span><h3><a href="/services/#social-media">Social media strategy</a></h3><p>Profiles, posts and ads on the platforms your customers use every day.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h3><a href="/services/#content">Content creation</a></h3><p>Photos, videos, blog posts and guides in your brand’s voice.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><h3><a href="/services/#seo">SEO</a></h3><p>Help people searching for what you sell find you first.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3><a href="/services/#websites">Website design</a></h3><p>Fast, mobile-friendly sites that turn visitors into customers.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></span><h3><a href="/services/#logos">Logo design</a></h3><p>One identity that looks right everywhere you show up.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8M14 10h4M14 14h4"/></svg></span><h3><a href="/services/#business-cards">Business cards</a></h3><p>Custom cards that match your brand.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h3><a href="/services/#apps">Custom apps</a></h3><p>Apps built around how your business runs.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><h3><a href="/services/#ai">AI for your business</a></h3><p>Chatbots and tools that take routine work off your plate.</p></article></div>
+<p class="more"><a class="textlink" href="/services/">See all services <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+</div></section>
+<section class="audit"><div class="wrap audit-in">
+<div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
+<p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+</div></section>
+<section class="band" id="about"><div class="wrap">
+<p class="eyebrow">About</p><h2>Who you’ll work with.</h2>
+<div class="grid"><div class="todo"><p class="todo-tag">For Elías to fill in</p><p>Two or three sentences about you: who you are, how long you have done this and the kind of businesses you help. A photo of you goes here too.</p></div></div>
+<h3 class="sub">Recent work</h3>
+<div class="grid g3"><div class="todo"><p class="todo-tag">For Elías to fill in</p><p><b>Client or project name</b></p><p>What you did for them, in one line. Add a link to the work, with the client’s OK.</p></div><div class="todo"><p class="todo-tag">For Elías to fill in</p><p><b>Client or project name</b></p><p>What you did for them, in one line. Add a link to the work, with the client’s OK.</p></div><div class="todo"><p class="todo-tag">For Elías to fill in</p><p><b>Client or project name</b></p><p>What you did for them, in one line. Add a link to the work, with the client’s OK.</p></div></div>
+</div></section>
+<section class="band paper"><div class="wrap">
+<p class="eyebrow">Blog</p><h2>Quick wins for busy owners.</h2>
+<div class="grid g3"><article class="card post"><p class="date"><time datetime="2026-12-27">Dec 27, 2026</time></p><h3><a href="/new-year-website-cleanup/">New Year Website Cleanup: 5 Things to Fix, Delete, or Update in 30 Minutes</a></h3><p>Five quick fixes that stop your website from looking stuck in last year.</p></article><article class="card post"><p class="date"><time datetime="2026-12-23">Dec 23, 2026</time></p><h3><a href="/your-first-january-post/">Your First January Post: What to Say When Business Slows Down</a></h3><p>What to post first in January, plus four more quick ideas.</p></article><article class="card post"><p class="date"><time datetime="2026-12-21">Dec 21, 2026</time></p><h3><a href="/turn-your-busy-december-into-january-posts/">Turn Your Busy December Into January Posts</a></h3><p>How the photos already on your phone can fill two weeks of posts.</p></article></div>
+<p class="more"><a class="textlink" href="/blog/">All posts <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<div data-page="/services/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/" aria-current="page">Services</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<p class="eyebrow on-dark">Services</p><h1>Digital marketing services</h1>
+<p class="lede">What a small business needs to get found, look good and keep customers coming back.</p>
+<ul class="chips" aria-label="Jump to a service"><li><a href="#social-media">Social media strategy</a></li><li><a href="#content">Content creation</a></li><li><a href="#seo">SEO</a></li><li><a href="#websites">Website design</a></li><li><a href="#logos">Logo design</a></li><li><a href="#business-cards">Business cards</a></li><li><a href="#apps">Custom apps</a></li><li><a href="#ai">AI for your business</a></li></ul>
+</div></section>
+<section class="band paper"><div class="wrap"><p class="eyebrow">Social</p><h2>Be where your customers already are.</h2><div class="grid g2"><article class="svc-full" id="social-media"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></span><h3>Social media strategy</h3><p>Your customers connect, compare and buy on Instagram, Facebook, LinkedIn and YouTube. We tune your business profiles, plan what to post and keep the conversation going, so followers become customers.</p><p class="list-label">What’s included</p><ul class="ticks"><li>Profiles set up to attract the right people</li><li>Posts planned around your business</li><li>Targeted ad campaigns</li><li>Regular replies and engagement</li></ul><a class="textlink" href="/contact/">Ask about social media <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article><article class="svc-full" id="content"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h3>Content creation</h3><p>Good content answers the questions your customers are already asking. We make the photos, graphics, videos, blog posts and guides, in your brand’s voice, so people trust you before they call.</p><p class="list-label">What’s included</p><ul class="ticks"><li>Photos and graphics</li><li>Short videos and reels</li><li>Blog posts written to be found in search</li><li>Posts for your social media</li></ul><a class="textlink" href="/contact/">Ask about content <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article></div></div></section>
+<section class="band"><div class="wrap"><p class="eyebrow">Search and web</p><h2>Be the one they find.</h2><div class="grid g2"><article class="svc-full" id="seo"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><h3>SEO</h3><p>Search engine optimization (SEO) helps people who are already looking for what you sell find your business. We fix what holds your site back and build the pages that bring in searches.</p><p class="list-label">What’s included</p><ul class="ticks"><li>Keywords your customers really use</li><li>Technical fixes to your website</li><li>Content that earns search traffic</li></ul><a class="textlink" href="/contact/">Ask about SEO <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article><article class="svc-full" id="websites"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Website design</h3><p>A fast, mobile-friendly website built around your brand. It should look good, load quickly and make it easy to call, message or buy.</p><p class="list-label">What’s included</p><ul class="ticks"><li>Design tailored to your brand</li><li>Works well on phones</li><li>Pages that load fast</li></ul><a class="textlink" href="/contact/">Ask about a website <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article></div></div></section>
+<section class="band paper"><div class="wrap"><p class="eyebrow">Brand</p><h2>Look like the business you are.</h2><div class="grid g2"><article class="svc-full" id="logos"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></span><h3>Logo design</h3><p>Your logo is the first thing people remember. We design one identity that looks right everywhere your business shows up.</p><p class="list-label">Made to work on</p><ul class="ticks"><li>Your website and social media</li><li>Business cards and banners</li><li>Merch and ads</li></ul><a class="textlink" href="/contact/">Ask about a logo <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article><article class="svc-full" id="business-cards"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8M14 10h4M14 14h4"/></svg></span><h3>Business cards</h3><p>Custom business cards that match your brand and leave a good impression after the handshake.</p><p class="list-label">What’s included</p><ul class="ticks"><li>Custom design, matched to your brand</li><li>High-quality, creative layouts</li><li>Fast turnaround</li></ul><a class="textlink" href="/contact/">Ask about business cards <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article></div></div></section>
+<section class="band"><div class="wrap"><p class="eyebrow">Apps and AI</p><h2>Let the tools do the busywork.</h2><div class="grid g2"><article class="svc-full" id="apps"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h3>Custom apps</h3><p>A custom app built around how your business runs. It can save your team time and give customers an easier way to reach you.</p><p class="list-label">What’s included</p><ul class="ticks"><li>Built for your day-to-day work</li><li>Easy for you and your customers to use</li><li>Keeps clients engaged</li></ul><a class="textlink" href="/contact/">Ask about a custom app <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article><article class="svc-full" id="ai"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><h3>AI for your business</h3><p>The right AI tools can take routine work off your plate. We set up what fits your business and skip what doesn’t.</p><p class="list-label">What’s included</p><ul class="ticks"><li>Chatbots that answer common questions</li><li>Tools that save time on routine tasks</li><li>Data reports that show what is working</li></ul><a class="textlink" href="/contact/">Ask about AI tools <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article></div></div></section>
+<section class="audit"><div class="wrap audit-in">
+<div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
+<p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<div data-page="/blog/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/contact/">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<h1>Blog</h1>
+<p class="lede">Short, practical posts for small business owners. Most take a minute to read.</p>
+</div></section>
+<section class="band paper"><div class="wrap">
+<div class="grid g2 flush"><article class="card post"><p class="date"><time datetime="2026-12-27">Dec 27, 2026</time></p><h2><a href="/new-year-website-cleanup/">New Year Website Cleanup: 5 Things to Fix, Delete, or Update in 30 Minutes</a></h2><p>Five quick fixes that stop your website from looking stuck in last year.</p></article><article class="card post"><p class="date"><time datetime="2026-12-23">Dec 23, 2026</time></p><h2><a href="/your-first-january-post/">Your First January Post: What to Say When Business Slows Down</a></h2><p>What to post first in January, plus four more quick ideas.</p></article><article class="card post"><p class="date"><time datetime="2026-12-21">Dec 21, 2026</time></p><h2><a href="/turn-your-busy-december-into-january-posts/">Turn Your Busy December Into January Posts</a></h2><p>How the photos already on your phone can fill two weeks of posts.</p></article><article class="card post"><p class="date"><time datetime="2026-12-17">Dec 17, 2026</time></p><h2><a href="/what-to-post-between-christmas-and-new-year/">What to Post Between Christmas and New Year</a></h2><p>Five simple posts for the quiet week when customers are home and scrolling.</p></article><article class="card post"><p class="date"><time datetime="2026-12-17">Dec 17, 2026</time></p><h2><a href="/what-does-ai-say-about-your-business/">What Does AI Say About Your Business?</a></h2><p>How to check what AI tools tell customers about you, and fix what is wrong.</p></article><article class="card post"><p class="date"><time datetime="2026-12-17">Dec 17, 2026</time></p><h2><a href="/the-15-minute-weekly-social-media-routine-for-busy-owners/">The 15-Minute Weekly Social Media Routine for Busy Owners</a></h2><p>A weekly routine for three posts in one short sitting.</p></article></div>
+</div></section>
+<section class="audit"><div class="wrap audit-in">
+<div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
+<p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<div data-page="/contact/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/contact/" aria-current="page">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<h1>Contact</h1>
+<p class="lede">Call, text or email. Tell us about your business and what you want more of.</p>
+</div></section>
+<section class="band" id="audit"><div class="wrap split">
+<div><h2>Reach us directly</h2><ul class="reach"><li><a href="tel:+17737197423"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span><span><b>Call (773) 719-7423</b><small>Tap to call from your phone</small></span></a></li><li><a href="sms:+17737197423"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></span><span><b>Text (773) 719-7423</b><small>Send a text message</small></span></a></li><li><a href="mailto:elias@ecdigitalmarketing.us"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><b>Email</b><small>elias@ecdigitalmarketing.us</small></span></a></li><li><a href="https://www.facebook.com/ecdigitalmarketing"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></span><span><b>Facebook</b><small>Message us on our Facebook page</small></span></a></li></ul></div>
+<div><h2>Send a message</h2>
+<form class="form" data-mail="elias@ecdigitalmarketing.us" action="mailto:elias@ecdigitalmarketing.us" method="post" enctype="text/plain">
+<label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
+<label for="business">Business name or website <span class="opt">(optional)</span></label><input id="business" name="business" autocomplete="organization">
+<label for="message">How can we help?</label><textarea id="message" name="message" rows="5" required></textarea>
+<label class="check"><input type="checkbox" name="audit" value="yes"> I’d like the free audit</label>
+<button class="btn btn-blue" type="submit">Send by email</button>
+<p class="hint">This opens your email app with your message filled in.</p>
+</form></div>
+</div></section>
+<section class="band paper"><div class="wrap">
+<p class="eyebrow">Free audit</p><h2>What the free audit covers.</h2>
+<p class="intro">We look at three things, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p>
+<div class="grid g3"><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></span><h3>Your social media</h3><p>What your profiles and posts say about you today.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><h3>Your Google profile</h3><p>Whether your hours, services and details are right.</p></article><article class="card"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Your website</h3><p>What helps visitors reach you, and what gets in the way.</p></article></div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<div data-page="/new-year-website-cleanup/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/contact/">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap narrow">
+<p class="eyebrow on-dark"><a href="/blog/">Blog</a></p><h1>New Year Website Cleanup: 5 Things to Fix, Delete, or Update in 30 Minutes</h1>
+<p class="meta"><time datetime="2026-12-27">Dec 27, 2026</time> · 1 min read</p>
+</div></section>
+<section class="band"><div class="wrap narrow">
+<article class="prose"><p class="dek">Five quick fixes that stop your website from looking stuck in last year.</p><div class="todo"><p class="todo-tag">For Elías to fill in</p><p>Paste this post’s text here. It moves over from the current site as it is.</p><p><a href="https://ecdigitalmarketing.us/new-year-website-cleanup">Open the post on the current site</a></p></div></article>
+<p class="more"><a class="textlink" href="/blog/">All posts <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+</div></section>
+<section class="audit"><div class="wrap audit-in">
+<div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
+<p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<div data-page="/your-first-january-post/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/contact/">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap narrow">
+<p class="eyebrow on-dark"><a href="/blog/">Blog</a></p><h1>Your First January Post: What to Say When Business Slows Down</h1>
+<p class="meta"><time datetime="2026-12-23">Dec 23, 2026</time> · 1 min read</p>
+</div></section>
+<section class="band"><div class="wrap narrow">
+<article class="prose"><p class="dek">What to post first in January, plus four more quick ideas.</p><div class="todo"><p class="todo-tag">For Elías to fill in</p><p>Paste this post’s text here. It moves over from the current site as it is.</p><p><a href="https://ecdigitalmarketing.us/your-first-january-post">Open the post on the current site</a></p></div></article>
+<p class="more"><a class="textlink" href="/blog/">All posts <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+</div></section>
+<section class="audit"><div class="wrap audit-in">
+<div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
+<p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<div data-page="/turn-your-busy-december-into-january-posts/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/contact/">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap narrow">
+<p class="eyebrow on-dark"><a href="/blog/">Blog</a></p><h1>Turn Your Busy December Into January Posts</h1>
+<p class="meta"><time datetime="2026-12-21">Dec 21, 2026</time> · 1 min read</p>
+</div></section>
+<section class="band"><div class="wrap narrow">
+<article class="prose"><p class="dek">How the photos already on your phone can fill two weeks of posts.</p><div class="todo"><p class="todo-tag">For Elías to fill in</p><p>Paste this post’s text here. It moves over from the current site as it is.</p><p><a href="https://ecdigitalmarketing.us/turn-your-busy-december-into-january-posts">Open the post on the current site</a></p></div></article>
+<p class="more"><a class="textlink" href="/blog/">All posts <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+</div></section>
+<section class="audit"><div class="wrap audit-in">
+<div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
+<p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<div data-page="/what-to-post-between-christmas-and-new-year/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/contact/">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap narrow">
+<p class="eyebrow on-dark"><a href="/blog/">Blog</a></p><h1>What to Post Between Christmas and New Year</h1>
+<p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time> · 1 min read</p>
+</div></section>
+<section class="band"><div class="wrap narrow">
+<article class="prose"><p class="dek">Five simple posts for the quiet week when customers are home and scrolling.</p><div class="todo"><p class="todo-tag">For Elías to fill in</p><p>Paste this post’s text here. It moves over from the current site as it is.</p><p><a href="https://ecdigitalmarketing.us/what-to-post-between-christmas-and-new-year">Open the post on the current site</a></p></div></article>
+<p class="more"><a class="textlink" href="/blog/">All posts <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+</div></section>
+<section class="audit"><div class="wrap audit-in">
+<div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
+<p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<div data-page="/what-does-ai-say-about-your-business/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/contact/">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap narrow">
+<p class="eyebrow on-dark"><a href="/blog/">Blog</a></p><h1>What Does AI Say About Your Business?</h1>
+<p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time> · 1 min read</p>
+</div></section>
+<section class="band"><div class="wrap narrow">
+<article class="prose"><p class="dek">How to check what AI tools tell customers about you, and fix what is wrong.</p><div class="todo"><p class="todo-tag">For Elías to fill in</p><p>Paste this post’s text here. It moves over from the current site as it is.</p><p><a href="https://ecdigitalmarketing.us/what-does-ai-say-about-your-business">Open the post on the current site</a></p></div></article>
+<p class="more"><a class="textlink" href="/blog/">All posts <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+</div></section>
+<section class="audit"><div class="wrap audit-in">
+<div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
+<p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<div data-page="/the-15-minute-weekly-social-media-routine-for-busy-owners/" hidden><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<!-- Logo: when the logo file is in this folder, swap the two spans for <img src="/logo.jpg" alt="EC Digital Marketing" height="44"> -->
+<a class="brand" href="/"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/contact/">Contact</a><a class="btn btn-sky btn-sm" href="/contact/#audit">Free audit</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap narrow">
+<p class="eyebrow on-dark"><a href="/blog/">Blog</a></p><h1>The 15-Minute Weekly Social Media Routine for Busy Owners</h1>
+<p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time> · 1 min read</p>
+</div></section>
+<section class="band"><div class="wrap narrow">
+<article class="prose"><p class="dek">A weekly routine for three posts in one short sitting.</p><div class="todo"><p class="todo-tag">For Elías to fill in</p><p>Paste this post’s text here. It moves over from the current site as it is.</p><p><a href="https://ecdigitalmarketing.us/the-15-minute-weekly-social-media-routine-for-busy-owners">Open the post on the current site</a></p></div></article>
+<p class="more"><a class="textlink" href="/blog/">All posts <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+</div></section>
+<section class="audit"><div class="wrap audit-in">
+<div><p class="eyebrow on-dark">Free audit</p><h2>From scrolls to sales. <span>Start with a free audit.</span></h2>
+<p>We look at your social media, your Google profile and your website, then show you what is helping and what is costing you customers. No cost and no obligation. We take a few local businesses each month.</p></div>
+<div class="actions"><a class="btn btn-sky" href="/contact/#audit">Ask for a free audit</a><a class="btn btn-ghost" href="tel:+17737197423">Call or text (773) 719-7423</a></div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="brand"><span class="brand-ec">EC</span> <span class="brand-name">Digital Marketing</span></p><p class="tag">Your partner in digital and social marketing.</p></div>
+<div><h2>Contact</h2><ul>
+<li><a href="tel:+17737197423">(773) 719-7423</a> <small>call or text</small></li>
+<li><a href="mailto:elias@ecdigitalmarketing.us">elias@ecdigitalmarketing.us</a></li>
+<li><a href="https://www.facebook.com/ecdigitalmarketing">Facebook</a></li>
+</ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="wrap foot-end"><p>© <span data-year>2026</span> EC Digital Marketing. All rights reserved.</p></div>
+</footer></div>
+<script>
+// Two small jobs: keep the footer year current, and turn the contact form into an email.
+// The pages work without this file: the year stays as written and the form still opens an email.
+(function () {
+  var year = document.querySelector("[data-year]");
+  if (year) year.textContent = new Date().getFullYear();
+
+  var form = document.querySelector("form[data-mail]");
+  if (!form) return;
+  var audit = form.querySelector("[name=audit]");
+  // "Free audit" buttons link to /contact/#audit, so tick the box for people who arrive that way.
+  if (audit && location.hash === "#audit") audit.checked = true;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var data = new FormData(form);
+    var lines = [data.get("message"), "", "Name: " + data.get("name")];
+    if (data.get("business")) lines.push("Business or website: " + data.get("business"));
+    if (data.get("audit")) lines.push("I would like the free audit.");
+    var subject = data.get("audit") ? "Free audit request" : "Message from your website";
+    location.href = "mailto:" + form.getAttribute("data-mail") +
+      "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  });
+})();
+
+
+var pages={};document.querySelectorAll("[data-page]").forEach(function(p){pages[p.dataset.page]=p});
+function show(path,hash){var t=pages[path]||pages["/"];Object.keys(pages).forEach(function(k){pages[k].hidden=pages[k]!==t});
+ var el=hash&&t.querySelector(hash);if(el)el.scrollIntoView();else scrollTo(0,0);
+ var box=t.querySelector("[name=audit]");if(box&&hash==="#audit")box.checked=true}
+document.addEventListener("click",function(ev){var a=ev.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";
+ if(h.charAt(0)==="/"){ev.preventDefault();var i=h.indexOf("#");show(i<0?h:h.slice(0,i),i<0?"":h.slice(i))}
+ else if(h.charAt(0)==="#"&&h.length>1){var cur=Object.keys(pages).map(function(k){return pages[k]}).filter(function(p){return !p.hidden})[0];
+  var el=cur&&cur.querySelector(h);if(el){ev.preventDefault();el.scrollIntoView()}}});
+show("/","");
+</script>
+</body>
+</html>

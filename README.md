@@ -1,0 +1,50 @@
+# EC Digital Marketing: site redesign (draft)
+
+Draft redesign for the owner's review. Not the live site.
+
+It keeps the idea of the current site: the same eight services, slogans, colors and headline font. It is plain
+HTML and CSS, so it loads fast and needs no builder or plugins.
+
+## What is in this folder
+
+- `site/` is the website: Home, Services, Blog, Contact, and a page for each of the six December 2026 posts, at
+  the same addresses as today. It has one stylesheet (`styles.css`), one small script (`script.js`),
+  `sitemap.xml` and `robots.txt`.
+- `preview.html` is the whole site in one file. Download it and open it in a browser to look around.
+- `build.py` rewrites the pages in `site/` from one place. It is optional: the files in `site/` are complete.
+
+## What is new
+
+- Services is in the menu on every page.
+- The free audit is the main button on every page.
+- The eight services are grouped in four pairs and written in plain words.
+- Headings are in order, every field has a label, and the text colors were checked for contrast. This was not a
+  full accessibility audit.
+- No stock images, so the pages are small.
+
+## What the owner needs to add
+
+Items 2 to 4 are marked in yellow on the pages.
+
+1. The logo file. The header shows the name in text until then (see the comment in the header of each page).
+2. A short paragraph about himself, and a photo.
+3. Two or three work examples, each with the client's OK.
+4. The text of the six blog posts, pasted from the current site.
+5. A yes or no on "Chicago small businesses" on the home page.
+
+## Not included
+
+- An email sign-up box. It needs an email tool.
+- A form that sends from the page. This one opens the visitor's email app with the message filled in. Point it
+  at a form service or the host's mail script to send messages from the page.
+- The two short posts from May 2024. Carry them over, or redirect them to `/blog/`.
+
+## Going live
+
+1. Upload everything inside `site/` to the web host. On Hostinger the website builder cannot import files, so
+   add an "Empty PHP/HTML website" for the domain in hPanel and upload with File Manager.
+2. Remove the `noindex` line from the head of each page. It is marked DRAFT.
+3. Try the call, text and email links on a phone.
+4. Submit `sitemap.xml` again in Google Search Console.
+
+To run it on a computer: `python3 -m http.server 8080 --directory site`, then open `localhost:8080`.
