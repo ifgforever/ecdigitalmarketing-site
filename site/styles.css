@@ -47,27 +47,76 @@ h3{font-size:1.15rem;line-height:1.3}
 .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 
-/* Home hero: the "digital world" backdrop is drawn in CSS, so there is no image to load */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:#fff;text-align:center;padding:clamp(56px,9vw,112px) 0 clamp(48px,7vw,88px)}
-.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero:before{background:radial-gradient(62% 58% at 50% 34%,rgba(42,91,215,.62),transparent 72%),radial-gradient(28% 26% at 50% 34%,rgba(94,187,255,.2),transparent 70%)}
-.hero:after{
-  background:repeating-conic-gradient(from 0deg at 50% 34%,rgba(94,187,255,.3) 0 .3deg,transparent .3deg 4.5deg),
-             repeating-conic-gradient(from 1.7deg at 50% 34%,rgba(155,213,255,.17) 0 .18deg,transparent .18deg 2.9deg);
-  -webkit-mask-image:radial-gradient(circle at 50% 34%,transparent 0 16%,#000 48%,transparent 88%);
-          mask-image:radial-gradient(circle at 50% 34%,transparent 0 16%,#000 48%,transparent 88%);
-}
-.hero h1{max-width:20ch;margin-inline:auto}
-.hl{color:var(--sky)}
-.cursor{color:var(--sky);animation:blink 1s steps(1) 4}
-@keyframes blink{50%{opacity:0}}
+/* The unenhanced version is a normal list, also used for print. */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#11366e,#040c1d 75%);color:white;padding:56px 0;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1.06}
+.hl{color:#77daff}
 .lede{max-width:46ch;margin:22px auto 0;font-size:clamp(1.05rem,.5vw + 1rem,1.3rem);color:var(--on-dark)}
-.hero .actions{justify-content:center}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,72px);text-align:left}
-.trio li{padding:22px 22px 24px;border:1px solid rgba(155,213,255,.3);border-radius:14px;background:rgba(10,16,32,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.trio .num{font:700 .85rem var(--mono);letter-spacing:.08em;color:var(--sky)}
-.trio h2{margin:8px 0 6px;font-size:1.35rem}
-.trio p{color:var(--on-dark);font-size:1rem}
+.hero .lede{max-width:68ch;margin-top:clamp(10px,1.9svh,22px);font-size:clamp(1rem,1.35vw,1.24rem);line-height:1.45;color:#e0edff;text-wrap:balance}
+.hero .actions{justify-content:center;align-items:center;gap:24px}
+.hero .call{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#edf6ff;text-decoration:none;font-size:1rem;min-height:44px}
+.hero .call:hover{text-decoration:underline}
+.hero .call svg{width:18px;color:var(--sky-l)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px auto 0;text-align:left;width:min(1120px,100% - 40px)}
+.trio li{position:relative;padding:clamp(20px,2vw,32px);background:linear-gradient(110deg,rgba(8,34,66,.96),rgba(5,19,45,.85));border:1px solid #58cfffaa;border-radius:4px;box-shadow:0 8px 40px #0006,inset 0 0 38px #169bff14}
+.trio li:before,.trio li:after{content:"";position:absolute;width:28px;height:14px;border:solid #92f5ff;filter:drop-shadow(0 0 5px #0af)}
+.trio li:before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.trio li:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.trio svg{width:32px;color:#74e4ff;filter:drop-shadow(0 0 7px #0ad9)}
+.trio .num{position:absolute;right:22px;top:24px;font:700 .9rem var(--mono);letter-spacing:.09em;color:#8ceaff}
+.trio .num span{color:#aec4dd}
+.trio h2{margin:10px 0 6px;font-size:clamp(1.6rem,2.3vw,2.2rem);letter-spacing:-.045em}
+.trio p{color:#e0eeff;font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.48;text-wrap:pretty}
+
+@media screen{
+  .top:has(+ main .hero){background:#040c1d;border-bottom:1px solid #89ceff29}
+  .flying{padding:0;height:max(660px,calc(100svh - 72px - var(--banner,0px)));display:flex;flex-direction:column}
+  .pv ~ [data-page]{--banner:28px}
+  .tunnel{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+  .flight-title{padding-top:clamp(24px,4svh,60px);text-shadow:0 2px 22px #000b}
+  .flying h1{font-size:clamp(2.4rem,min(5vw,8.2svh),5.7rem)}
+  .flying .trio{flex:1;display:block;position:relative;margin:0 auto;width:min(86%,1480px);perspective:1000px}
+  .flying li{position:absolute;top:50%;width:clamp(290px,27vw,394px);transform-origin:center;will-change:transform,opacity}
+  .flying #stop-1{
+    background:linear-gradient(110deg,transparent calc(var(--shine) - 19%),#83e4ff26 calc(var(--shine) - 4%),#c4ffff52 var(--shine),transparent calc(var(--shine) + 12%)),
+               linear-gradient(110deg,#082242f5,#05132dd9);
+    box-shadow:0 0 30px rgb(61 204 255 / calc(var(--flash) * .46)),inset 0 0 38px #169bff14;
+  }
+  .flying #stop-1 h2{text-shadow:0 0 12px rgb(91 226 255 / var(--flash))}
+  .flying li:nth-child(odd){left:0}
+  .flying li:nth-child(even){right:0}
+  .flying .actions{margin:0 0 clamp(18px,3svh,40px)}
+  .flight-controls:not([hidden]){display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,36px);margin:0 auto clamp(14px,2.6svh,32px)}
+  .flight-controls button{position:relative;border:0;cursor:pointer;min-height:44px;background:none;padding:0;text-align:left;color:#c3d3eb;font:600 1rem var(--sans);width:clamp(134px,12vw,184px)}
+  .flight-controls button:hover,.flight-controls [aria-current]{color:white}
+  .flight-controls span{font:500 .84rem var(--mono);margin-right:5px}
+  .flight-controls [aria-current] span{color:#79ebff}
+  .flight-controls i,.flight-controls i:after{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#426285;border-radius:5px}
+  .flight-controls i:after{content:"";background:#84edff;box-shadow:0 0 9px #19baff;transform-origin:left;transform:scaleX(var(--progress,0))}
+  .flight-controls .playback{display:grid;place-items:center;border:1px solid #a7dcff94;border-radius:50%;width:44px;background:#0c243fc9}
+  .flight-controls .playback:hover{background:#124677}
+  @media(max-width:960px){
+    .flying .trio{width:92%}
+    .flying h1{font-size:clamp(2.25rem,6vw,3.25rem)}
+  }
+  @media(max-width:720px){
+    .flying{height:max(640px,calc(100svh - 116px - var(--banner,0px)))}
+    .flying h1{font-size:clamp(1.35rem,7.23vw,2.55rem)}
+    .flight-title{padding-top:22px}
+    .hero .lede{font-size:1rem;max-width:40ch}
+    .flying .trio li{top:auto;bottom:12px;left:50%;right:auto;width:min(100%,400px);padding:16px 18px}
+    .flying .trio svg{position:absolute;width:26px;top:17px}
+    .trio .num{right:14px;top:22px;font-size:.8rem}
+    .trio h2{font-size:clamp(1.17rem,5.5vw,1.42rem);margin:0 0 6px 36px}
+    .trio p{line-height:1.38;font-size:1rem}
+    .flight-controls:not([hidden]){gap:10px;width:92%;margin-bottom:18px}
+    .flight-controls button:not(.playback){text-align:center;flex:1;width:auto;font-size:clamp(.78rem,3.35vw,.95rem)}
+    .flight-controls span{display:none}
+    .hero .actions{gap:4px;flex-direction:column;margin-bottom:8px}
+    .hero .actions .btn{width:min(92%,400px)}
+    .hero .call{font-size:.94rem}
+  }
+}
 
 /* Inner page top */
 .page-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(40px,6vw,72px) 0}
@@ -175,11 +224,14 @@ h3{font-size:1.15rem;line-height:1.3}
 @media (max-width:640px){
   .g4,.g3,.g2,.trio,.foot-grid{grid-template-columns:1fr}
   .bar{padding:8px 0 10px}
-  .top nav{width:100%}
+  .top nav{width:100%;justify-content:space-between;gap:0}
+  .top:has(+ main .hero) .bar{width:calc(100% - 28px)}
+  .top:has(+ main .hero) nav a:not(.btn){font-size:.9rem;padding-inline:3px}
+  .top:has(+ main .hero) nav .btn{margin-left:0;font-size:.875rem;padding:8px 10px}
   .top nav a:not(.btn){padding:10px 9px}
   .top nav a:not(.btn):first-child{padding-left:0}
   .top nav .btn{margin-left:auto}
-  .hero .actions .btn,.audit .actions .btn{width:100%}
+  .audit .actions .btn{width:100%}
   .audit .actions{flex-direction:column}
   .card,.svc-full,.form{padding:20px}
 }
@@ -190,4 +242,11 @@ h3{font-size:1.15rem;line-height:1.3}
 @media print{
   .top nav,.audit,.hero:before,.hero:after,.page-hero:before{display:none}
   .hero,.page-hero,.top,.foot{background:#fff;color:#000}
+}
+
+@media print{
+  .tunnel,.flight-controls{display:none}
+  .trio li{opacity:1!important;visibility:visible!important;transform:none!important}
+  .trio p,.trio .num,.trio .num span,.hero .lede,.hero .call{color:#000}
+  .trio li{background:white;box-shadow:none}
 }

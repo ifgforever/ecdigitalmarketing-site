@@ -2,13 +2,13 @@
 
 Draft redesign for the owner's review. Not the live site.
 
-It keeps the idea of the current site: the same eight services, slogans, colors and headline font. It is plain
-HTML and CSS, so it loads fast and needs no builder or plugins.
+It keeps the idea of the current site: the same eight services, slogans, colors and headline font. It uses plain
+HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
 
 ## What is in this folder
 
 - `site/` is the website: Home, Services, Blog, Contact, and a page for each of the six December 2026 posts, at
-  the same addresses as today. It has one stylesheet (`styles.css`), one small script (`script.js`),
+  the same addresses as today. It has one stylesheet (`styles.css`), `script.js`, the homepage animation (`flight.js`),
   `sitemap.xml` and `robots.txt`.
 - `docs/index.html` is a preview of the whole site in one file. It opens in a browser at
   https://ifgforever.github.io/ecdigitalmarketing-site/ and is marked as a preview, not the live site.
@@ -16,6 +16,10 @@ HTML and CSS, so it loads fast and needs no builder or plugins.
 
 ## What is new
 
+- The homepage flies through three captions. Use the pause button or select a caption to read at your own
+  pace. The flight starts paused with reduced motion enabled and stops rendering when offscreen. Without
+  JavaScript the three captions appear together. Edit the stops in `home()` in `build.py`, the scene in
+  `site/flight.js` and the layout in `site/styles.css`. Run `python3 -I build.py` to refresh both versions.
 - Services is in the menu on every page.
 - The free audit is the main button on every page.
 - The eight services are grouped in four pairs and written in plain words.
