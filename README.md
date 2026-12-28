@@ -9,7 +9,7 @@ HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
 
 - `site/` is the website: Home, Services, Blog, Contact, and a page for each of the six December 2026 posts, at
   the same addresses as today. It has one stylesheet (`styles.css`), `script.js`, the homepage scripts
-  (`flight.js`, `services.js` and `officer.js`), the character art (`flight-officer.webp`), the portrait collage (`elias.webp`),
+  (`flight.js`, `services.js`, `officer.js` and `vortex.js`), the character art (`flight-officer.webp`), the portrait collage (`elias.webp`),
   `sitemap.xml` and `robots.txt`.
 - `docs/index.html` is a preview of the whole site in one file. It opens in a browser at
   https://ifgforever.github.io/ecdigitalmarketing-site/ and is marked as a preview, not the live site.
@@ -32,6 +32,8 @@ HTML, CSS and JavaScript, so it loads fast and needs no builder or plugins.
 - At `/#about`, three AI-styled portraits based on Elías's Facebook photos introduce him after the audit.
   The skyline, Earth and tunnel scenes are illustrative. The layout uses one WebP with three equal columns.
   On small screens, the middle portrait sits above the other two. The preview embeds the same file.
+- A swirling energy vortex closes the homepage below the portraits. The pause button stops the motion.
+  It starts still with reduced motion enabled and animates only in view. The six posts remain at `/blog/`.
 - Services is in the menu on every page.
 - The free audit is the main button on every page.
 - The eight services are grouped in four pairs and written in plain words.
